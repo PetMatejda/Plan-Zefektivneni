@@ -373,3 +373,20 @@ details p{padding:0 0 20px;color:var(--ink2)}
 .insp{scroll-padding-inline:max(24px,calc((100vw - 1200px)/2))}
 .wrap .insp,.page .insp{scroll-padding-inline:0}
 .mar-h h2{font-size:clamp(1.9rem,3.6vw,3rem);line-height:1.1}
+/* březen jako první krok osy */
+.brz{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.brz .oc{min-height:170px;border-radius:14px}
+.brz .oc div{padding:12px 14px}
+.brz .oc small{font-size:.62rem}.brz .oc b{font-size:1.02rem;margin:2px 0}.brz .oc span{display:none}.brz .oc i{font-size:.72rem;margin-top:6px}
+.thl{margin-top:20px;font:800 14px var(--fh);color:#fff!important}.thl small{font:400 12px var(--fb,inherit);color:#8b9aa1;margin-left:8px}
+.thumbs{display:flex;gap:8px;overflow-x:auto;margin-top:10px;padding-bottom:8px;max-width:100%}
+.thumbs figure{flex:0 0 118px;margin:0}
+.thumbs img{width:118px;height:82px;object-fit:cover;border-radius:10px;display:block;cursor:zoom-in;transition:transform .3s}
+.thumbs img:hover{transform:scale(1.04)}
+.thumbs figcaption{font-size:11.5px;color:#aebbc3;margin-top:5px;line-height:1.25}
+.step#brezen{min-height:100vh}
+@media (max-width:640px){.brz{grid-template-columns:1fr}.brz .oc{min-height:130px}}
+.ml2{margin-top:18px}.ml2 span.m{padding:7px 9px;gap:9px;font-size:13.5px;line-height:1.25}.ml2 span.m b{font-weight:600}
+.brz .oc{min-height:120px}.brz .oc i{display:none}.brz .oc div{background:linear-gradient(transparent,rgba(10,15,18,.95) 30%)}
+.r5{grid-row:span 5}
+@media (max-width:640px){.brz{grid-template-columns:repeat(3,1fr);gap:6px}.brz .oc{min-height:110px}.brz .oc div{padding:8px}.brz .oc b{font-size:.82rem}.brz .oc small{font-size:.55rem}}
