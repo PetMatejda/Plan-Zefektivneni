@@ -9,7 +9,7 @@
 {{HD}}
 <main class="page">
   <div class="wrap">
-    <div class="crumb"><a href="/mapa.html">Mapa</a> / <a id="crPh" href="/plan.html"></a> / <span id="crN"></span></div>
+    <div class="crumb"><a href="/mapa">Mapa</a> / <a id="crPh" href="/plan"></a> / <span id="crN"></span></div>
     <div class="mh"><span class="code" id="code"></span><div><p class="kick" id="ph"></p><h1 id="h1"></h1></div></div>
     <div id="gal"></div>
     <div class="mcols">
@@ -31,7 +31,7 @@
   function key(){var p=location.pathname.match(/\/modul\/([^\/]+)/);return decodeURIComponent(p?p[1]:(location.hash.slice(1)||'d')).toLowerCase()}
   function show(){
     var k=key(),m=AREAL.modules.filter(function(x){return x.id.toLowerCase()===k})[0]||MOD('D');
-    var P=PHASE[m.phase],sect={g:['/plan.html','Plán do 2035'],o:['/vize.html','Vize po 2035'],b:['/vize.html','Vize po 2035']}[m.phase];
+    var P=PHASE[m.phase],sect={g:['/plan','Plán do 2035'],o:['/vize','Vize po 2035'],b:['/vize','Vize po 2035']}[m.phase];
     document.title=m.name+' · Areál Zastávka';
     var c=document.getElementById('code');c.textContent=m.code;c.className='code '+m.phase;
     var ph=document.getElementById('ph');ph.textContent=P.long;ph.style.color='var(--'+m.phase+')';
