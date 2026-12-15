@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#131b21">
+<meta property="og:image" content="/img/og.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Mulish:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/styles.css">
+<script defer src="/_vercel/insights/script.js"></script>
+<title>Klikací mapa areálu · Areál Zastávka</title>
+<meta name="description" content="Klikací mapa areálu Zastávka: 27 modulů Plánu zefektivnění do roku 2035 a vize rozvoje po něm.">
+<meta property="og:title" content="Klikací mapa areálu Zastávka">
+</head>
+<body class="dark">
+<header class="hd" id="hd">
+  <a class="hd-logo" href="/" aria-label="Areál Zastávka, úvod"><img src="/img/logo_white.png" alt="Areál Zastávka"></a>
+  <button class="hd-menu" aria-label="Menu"><span></span></button>
+  <nav aria-label="Hlavní navigace">
+    <a href="/">Příběh</a><a href="/mapa.html">Mapa</a><a href="/plan.html">Plán do 2035</a><a href="/vize.html">Vize po 2035</a><a href="/analyza.html">Proč a pro koho</a>
+  </nav>
+</header>
+<div class="mapapp">
+  <aside class="side">
+    <h1>Co se v areálu <em>může změnit</em></h1>
+    <p>Najeďte na blok nebo na řádek v seznamu, kliknutím otevřete detail. Zelená je plán do konce pachtu, oranžová a modrá výhled po něm.</p>
+    <div class="segb" id="seg">
+      <button data-f="all" class="on">Vše</button>
+      <button data-f="g"><i style="background:var(--g)"></i>Do 2035</button>
+      <button data-f="o"><i style="background:var(--o)"></i>Vize</button>
+      <button data-f="b"><i style="background:var(--b)"></i>Objekty</button>
+    </div>
+    <div class="lst" id="lst"></div>
+  </aside>
+  <div class="mapbox" id="mb">
+    <svg viewBox="0 0 1120 934" preserveAspectRatio="xMidYMid meet" id="svg" role="img" aria-label="Letecký snímek areálu s vyznačenými moduly"></svg>
+    <div class="tip" id="tip"><img alt=""><div><small></small><b></b><span></span></div></div>
+    <div class="maplg"><div><i style="background:var(--g)"></i>Plán zefektivnění do 2035</div><div><i style="background:var(--o)"></i>Vize po 2035</div><div><i style="background:var(--b)"></i>Stávající objekty po 2035</div></div>
+    <div class="maphint"><span class="dot"></span>Kanalizace, energetika, plochy a identita se týkají celého areálu, proto na mapě nejsou</div>
+  </div>
+</div>
+<script src="/data.js"></script><script src="/site.js"></script>
+<script>
+(function(){
+  var tip=document.getElementById('tip'),mb=document.getElementById('mb');
+  var map=buildMap(document.getElementById('svg'),{onHover:function(m,e){
+    if(!m){tip.classList.remove('on');hl(null);return}
+    var r=mb.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+    tip.style.left=Math.min(x,r.width-300)+'px';tip.style.top=Math.max(150,Math.min(y,r.height-150))+'px';
+    var im=tip.querySelector('img');im.style.display=m.img?'block':'none';if(m.img)im.src=SRC(m.img);
+    var s=tip.querySelector('small');s.textContent=PHASE[m.phase].name+(m.done?' · hotovo '+m.done:'');s.style.color='var(--'+m.phase+')';
+    tip.querySelector('b').textContent=m.code+' · '+m.name;tip.querySelector('span').textContent=m.tag;tip.classList.add('on');hl(m.id)}});
+  function hl(id){document.querySelectorAll('.it').forEach(function(e){e.classList.toggle('hl',e.dataset.id===id)})}
+  function row(m){return '<a class="it '+m.phase+'" data-id="'+m.id+'" href="'+HREF(m)+'"><span class="c">'+m.code+'</span><div><b>'+m.name+'</b><span>'+m.tag+'</span></div></a>'}
+  function list(f){
+    var h='';
+    if(f==='all'||f==='g')h+='<h4>Plán zefektivnění do 2035</h4>'+MODS('g').map(row).join('');
+    if(f==='all'||f==='o')[2,3,4,5,6].forEach(function(w){var l=MODS(function(m){return m.phase==='o'&&m.wave===w});if(l.length)h+='<h4>Po 2035 · '+WAVE[w]+'</h4>'+l.map(row).join('')});
+    if(f==='all'||f==='b')h+='<h4>Stávající objekty po 2035</h4>'+MODS('b').map(row).join('');
+    var L=document.getElementById('lst');L.innerHTML=h;
+    L.querySelectorAll('.it').forEach(function(a){a.onmouseenter=function(){map.sel(a.dataset.id)};a.onmouseleave=function(){map.sel(null)}});
+    map.dim(function(m){return f==='all'||m.phase===f});
+  }
+  document.querySelectorAll('#seg button').forEach(function(b){b.onclick=function(){
+    document.querySelectorAll('#seg button').forEach(function(x){x.classList.toggle('on',x===b)});list(b.dataset.f)}});
+  var q=(location.hash||'').slice(1);list(/^[gob]$/.test(q)?q:'all');
+  if(/^[gob]$/.test(q))document.querySelectorAll('#seg button').forEach(function(x){x.classList.toggle('on',x.dataset.f===q)});
+})();
+</script>
+</body>
+</html>

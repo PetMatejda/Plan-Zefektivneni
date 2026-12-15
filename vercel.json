@@ -1,44 +1,13 @@
 {
   "cleanUrls": true,
   "rewrites": [
-    {
-      "source": "/plan/:id",
-      "destination": "/"
-    },
-    {
-      "source": "/vize/:id",
-      "destination": "/"
-    },
-    {
-      "source": "/objekty/:id",
-      "destination": "/"
-    }
+    { "source": "/modul/:id", "destination": "/modul.html" }
   ],
   "headers": [
-    {
-      "source": "/img/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=604800"
-        }
-      ]
-    },
-    {
-      "source": "/historie-03-2026/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex"
-        }
-      ]
-    }
+    { "source": "/img/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] },
+    { "source": "/historie-03-2026/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }
   ],
   "redirects": [
-    {
-      "source": "/historie-03-2026",
-      "destination": "/historie-03-2026/index.html",
-      "permanent": false
-    }
+    { "source": "/historie-03-2026", "destination": "/historie-03-2026/index.html", "permanent": false }
   ]
 }

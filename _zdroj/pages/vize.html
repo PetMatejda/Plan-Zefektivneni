@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+{{HEAD}}
+<title>Vize po roce 2035 · Areál Zastávka</title>
+<meta name="description" content="Dlouhodobá vize areálu Zastávka po konci pachtu: sítě, větší sběrný dvůr, reuse centrum, Smart Campus, Řemeslný HUB a nové haly. Katalog k diskuzi.">
+<meta property="og:title" content="Vize areálu Zastávka po roce 2035">
+<style>
+.vband{position:relative;height:46vh;min-height:320px;overflow:hidden;margin-top:var(--hd)}
+.vband img{width:100%;height:100%;object-fit:cover}
+.vband::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(19,27,33,.1),rgba(19,27,33,.75))}
+.vband .in{position:absolute;left:0;right:0;bottom:34px;z-index:2;color:#fff}
+.vband h1{font:900 clamp(38px,6vw,80px)/1 var(--fh);letter-spacing:-.03em;margin-top:8px}
+.vband .kick{color:#ffb27a}
+.waves{display:grid;gap:44px;padding:20px 0 30px}
+.wv-h{display:flex;align-items:baseline;gap:14px;margin-bottom:16px}
+.wv-h b{font:900 15px var(--fh);color:#fff;background:var(--o);border-radius:8px;padding:3px 10px}
+.wv-h h2{font:800 26px var(--fh)}
+.wv-h span{color:var(--mute);font-size:15px}
+.orig{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.og{background:var(--slate);color:#fff;border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:8px;min-height:190px;transition:transform .3s,background .3s}
+.og:hover{transform:translateY(-4px);background:#334550}
+.og small{font:800 11px var(--fh);letter-spacing:.12em;text-transform:uppercase;color:var(--brand)}
+.og b{font:800 20px/1.2 var(--fh)}.og span{color:#b5c1c8;font-size:14.5px}
+.og::after{content:"↗";margin-top:auto;font:800 20px var(--fh);color:var(--brand)}
+@media (max-width:1000px){.orig{grid-template-columns:1fr 1fr}}@media (max-width:600px){.orig{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+{{HD}}
+<div class="vband"><img src="/img/vize_brana.jpg" alt="Ilustrační vizualizace vjezdu do areálu s jednotným značením"><div class="in wrap"><p class="kick">Dlouhodobá vize po roce 2035</p><h1>Katalog k diskuzi</h1></div></div>
+<main>
+  <div class="wrap">
+    <div class="ph" style="padding-top:40px"><div><p class="kick o">20 modulů po konci pachtu</p><h1 style="font-size:clamp(28px,3.4vw,44px)">Kam může areál dorůst, když na to přijde řada</h1></div>
+      <p>Oranžové a modré moduly nejsou součástí plánu ani limitu a městská část se jimi k ničemu nezavazuje. Chceme je s ní probrat, i s nápady, které v katalogu zatím nejsou. Pro dnešek z nich plyne jen jedno: nedělat v areálu nic, co by je znemožnilo.</p></div>
+    <div class="waves" id="waves"></div>
+  </div>
+  <section class="sec" style="background:#e4e8e6"><div class="wrap">
+    <div class="sec-h"><p class="kick">Kde vize začala</p><h2>Původní koncept z března 2026</h2><p>Na jaře jsme městské části předložili první koncept ve třech fázích. Je v něm víc obrázků, příklady proměn průmyslových areálů ze zahraničí a vazba na strategii Prahy. Čísla v něm jsou z března a od té doby je upřesnil Plán zefektivnění.</p></div>
+    <div class="orig">
+      <a class="og" href="/historie-03-2026/faze1.html"><small>Fáze 1</small><b>Řemeslný HUB</b><span>Kontejnerové dílny a sklady podél ulice</span></a>
+      <a class="og" href="/historie-03-2026/faze2.html"><small>Fáze 2</small><b>Smart Campus</b><span>Zelené střechy, promenáda, makerspace a příklady ze zahraničí</span></a>
+      <a class="og" href="/historie-03-2026/strategie.html"><small>Strategie Prahy</small><b>Soulad s plány města</b><span>Strategický plán, Metropolitní plán, klimatický plán</span></a>
+      <a class="og" href="/historie-03-2026/index.html"><small>Celý archiv</small><b>Historie diskuze 03/2026</b><span>Všechny stránky a dokumenty z jara</span></a>
+    </div>
+  </div></section>
+</main>
+{{FT}}
+<script>
+(function(){
+  var W=document.getElementById('waves'),h='';
+  var card=function(m){return '<a class="card rv'+(m.img?'':' noimg')+'" href="'+HREF(m)+'"><div class="im">'+(m.img?'<img src="'+SRC(m.img)+'" alt="" loading="lazy">':'<span class="ph-ic">'+m.code+'</span>')+'<span class="code '+m.phase+'">'+m.code+'</span></div><div class="bd"><h3>'+m.name+'</h3><p>'+m.tag+'</p><div class="meta"><span>'+(m.phase==='b'?'stávající objekt':m.where)+'</span>'+(m.links?'<span style="background:#fff1e6">koncept z března ↗</span>':'')+'</div></div></a>'};
+  var why={2:'Bez nich nejde nic dalšího. Týkají se celého areálu, proto nejsou na mapě.',3:'Sběrný dvůr tu už funguje, rozšiřuje se to, co je.',4:'Důstojný vstup, orientační bod a stávající haly v jednom vzhledu.',5:'Pokračování skladů u garáží podél celé ulice.',6:'Kvalitní zateplené haly místo dožilých plechových.'};
+  [2,3,4,5,6].forEach(function(w,i){
+    var l=MODS(function(m){return m.wave===w});
+    h+='<section class="rv"><div class="wv-h"><b>'+(i+2)+'</b><h2>'+WAVE[w]+'</h2><span>'+why[w]+'</span></div><div class="cards">'+l.map(card).join('')+'</div></section>'});
+  W.innerHTML=h;reveal();
+})();
+</script>
+</body>
+</html>

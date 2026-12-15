@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#131b21">
+<meta property="og:image" content="/img/og.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Mulish:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/styles.css">
+<script defer src="/_vercel/insights/script.js"></script>
+<title>Modul · Areál Zastávka</title>
+<meta name="description" content="Detail modulu Vize a Plánu rozvoje areálu Zastávka.">
+</head>
+<body>
+<header class="hd" id="hd">
+  <a class="hd-logo" href="/" aria-label="Areál Zastávka, úvod"><img src="/img/logo_white.png" alt="Areál Zastávka"></a>
+  <button class="hd-menu" aria-label="Menu"><span></span></button>
+  <nav aria-label="Hlavní navigace">
+    <a href="/">Příběh</a><a href="/mapa.html">Mapa</a><a href="/plan.html">Plán do 2035</a><a href="/vize.html">Vize po 2035</a><a href="/analyza.html">Proč a pro koho</a>
+  </nav>
+</header>
+<main class="page">
+  <div class="wrap">
+    <div class="crumb"><a href="/mapa.html">Mapa</a> / <a id="crPh" href="/plan.html"></a> / <span id="crN"></span></div>
+    <div class="mh"><span class="code" id="code"></span><div><p class="kick" id="ph"></p><h1 id="h1"></h1></div></div>
+    <div id="gal"></div>
+    <div class="mcols">
+      <div><p class="mtag" id="tag"></p><ul class="pts" id="pts"></ul><div id="ba" style="margin-top:22px"></div><div class="mlinks" id="links"></div></div>
+      <aside class="mside">
+        <dl id="facts"></dl>
+        <svg viewBox="0 0 1120 934" id="mini" aria-hidden="true"></svg>
+        <p id="note"></p>
+      </aside>
+    </div>
+  </div>
+  <section class="rail-s"><div class="wrap"><h2 id="railH">Další moduly</h2><div class="rail" id="rail"></div></div></section>
+</main>
+<footer class="ft"><div class="wrap ft-in">
+  <img src="/img/logo_white.png" alt="Areál Zastávka">
+  <div><p>Vize a Plán rozvoje areálu Zastávka, Za Zastávkou 377, Praha – Dolní Měcholupy. Jeho součástí je Plán zefektivnění podle pachtovní smlouvy, který pachtýř podává městské části. Čísla jsou odhady v Kč bez DPH v cenách roku 2026, vizualizace a fotomontáže jsou ilustrační. Stav k 16. 12. 2026.</p>
+  <a class="hist" href="/historie-03-2026/index.html">Historie diskuze 03/2026</a></div>
+  <nav><a href="/">Příběh</a><a href="/mapa.html">Mapa</a><a href="/plan.html">Plán do 2035</a><a href="/vize.html">Vize po 2035</a><a href="/analyza.html">Proč a pro koho</a></nav>
+</div></footer>
+<script src="/data.js"></script><script src="/site.js"></script>
+<script>
+(function(){
+  var mini=buildMap(document.getElementById('mini'),{click:false,labels:false});
+  var BA={E:[['img/garaze_dnes.jpg','img/garaze_navrh.jpg'],['img/garaze2_dnes.jpg','img/garaze2_navrh.jpg']],'0':[['img/vratnice_dnes.jpg','img/vratnice_navrh.jpg']]};
+  function key(){var p=location.pathname.match(/\/modul\/([^\/]+)/);return decodeURIComponent(p?p[1]:(location.hash.slice(1)||'d')).toLowerCase()}
+  function show(){
+    var k=key(),m=AREAL.modules.filter(function(x){return x.id.toLowerCase()===k})[0]||MOD('D');
+    var P=PHASE[m.phase],sect={g:['/plan.html','Plán do 2035'],o:['/vize.html','Vize po 2035'],b:['/vize.html','Vize po 2035']}[m.phase];
+    document.title=m.name+' · Areál Zastávka';
+    var c=document.getElementById('code');c.textContent=m.code;c.className='code '+m.phase;
+    var ph=document.getElementById('ph');ph.textContent=P.long;ph.style.color='var(--'+m.phase+')';
+    document.getElementById('h1').textContent=m.name;
+    var cp=document.getElementById('crPh');cp.textContent=sect[1];cp.href=sect[0];document.getElementById('crN').textContent=m.name;
+    document.getElementById('tag').textContent=m.tag;
+    document.getElementById('pts').innerHTML=(m.points||(m.phase==='b'?['Nejde o rekonstrukci ani změnu využití, jen plášť, barvy a značení podle manuálu areálu','Dělá se průběžně při obnově plášťů a střech po konci pachtu']:[])).map(function(p){return '<li>'+p+'</li>'}).join('');
+    var g=(m.gallery||[]).slice();if(m.img&&!g.some(function(x){return x[0]===m.img}))g.unshift([m.img,m.alt||'']);
+    var G=document.getElementById('gal');
+    if(g.length){G.className='gal n'+Math.min(g.length,3);G.setAttribute('data-zoom','');G.innerHTML=g.slice(0,3).map(function(x){return '<figure><img src="'+SRC(x[0])+'" alt="'+x[1]+'"><figcaption>'+x[1]+'</figcaption></figure>'}).join('')}
+    else{G.className='gal-empty';G.removeAttribute('data-zoom');G.textContent=m.code}
+    document.getElementById('ba').innerHTML=(BA[m.id]||[]).map(function(b){return baHTML(b[0],b[1])}).join('<div style="height:14px"></div>');initBA(document.getElementById('ba'));
+    document.getElementById('links').innerHTML=(m.links||[]).map(function(l){return '<a href="'+l[0]+'"><span><small>Koncept z března 2026</small>'+l[1]+'</span></a>'}).join('');
+    var f=m.phase==='g'?[['Odhad nákladů',m.cost+' mil. Kč'],['Hotovo',m.done]]:[['Kdy','po 2035'],['Skupina',m.phase==='b'?'Vstup a vzhled':WAVE[m.wave]]];
+    document.getElementById('facts').innerHTML=f.map(function(x){return '<div><dt>'+x[0]+'</dt><dd>'+x[1]+'</dd></div>'}).join('');
+    document.getElementById('note').textContent=m.phase==='g'?'Odhad bez DPH v cenách 2026, náklady napůl obec a pachtýř.':'Katalog k diskuzi: bez ceny, mimo plán i limit, obec se ničím nezavazuje.';
+    mini.sel(m.id);
+    var same=MODS(function(x){return x.phase===m.phase&&x.id!==m.id});
+    document.getElementById('railH').textContent=m.phase==='g'?'Další moduly plánu':'Další moduly vize';
+    document.getElementById('rail').innerHTML=same.map(function(x){return '<a href="'+HREF(x)+'"><div class="im">'+(x.img?'<img src="'+SRC(x.img)+'" alt="" loading="lazy">':'')+'</div><div class="t2"><b>'+x.code+' · '+x.name+'</b><span>'+x.tag+'</span></div></a>'}).join('');
+    scrollTo(0,0);
+  }
+  addEventListener('hashchange',show);show();
+})();
+</script>
+</body>
+</html>

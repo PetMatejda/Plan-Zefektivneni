@@ -1,246 +1,144 @@
-<!DOCTYPE html>
+<!DOCTYPE html><!-- data-over -->
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<base href="/">
-<meta name="routing" content="path">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Vize a Plán rozvoje areálu Zastávka</title>
-<meta name="description" content="Jak se může proměnit areál Za Zastávkou v Dolních Měcholupech: sedm modulů Plánu zefektivnění do konce pachtu v roce 2035 a výhled rozvoje po něm.">
-<meta property="og:title" content="Vize a Plán rozvoje areálu Zastávka">
-<meta property="og:description" content="Sedm modulů do konce pachtu a výhled po roce 2035. Mapa areálu, časová osa a vizualizace.">
-<meta property="og:image" content="img/og.jpg">
+<meta name="theme-color" content="#131b21">
+<meta property="og:image" content="/img/og.jpg">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#26343e">
-<link rel="icon" href="img/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&family=Mulish:ital,wght@0,400;0,600;0,700;1,400&display=swap">
-<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Mulish:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/styles.css">
 <script defer src="/_vercel/insights/script.js"></script>
+<title>Vize a Plán rozvoje areálu Zastávka</title>
+<meta name="description" content="Jak se může proměnit areál Za Zastávkou v Dolních Měcholupech: sedm modulů Plánu zefektivnění do konce pachtu v roce 2035 a výhled rozvoje po něm. Mapa, časová osa a vizualizace.">
+<meta property="og:title" content="Vize a Plán rozvoje areálu Zastávka">
+<meta property="og:description" content="Sedm modulů do konce pachtu a výhled po roce 2035. Klikací mapa, příběh proměny a vizualizace.">
 </head>
-<body>
-
-<header class="nav" id="nav">
-  <a class="nav-logo" href="#uvod" aria-label="Areál Zastávka, úvod"><img src="img/logo_white.png" alt="Areál Zastávka"></a>
+<body class="dark">
+<header class="hd hd-over" id="hd">
+  <a class="hd-logo" href="/" aria-label="Areál Zastávka, úvod"><img src="/img/logo_white.png" alt="Areál Zastávka"></a>
+  <button class="hd-menu" aria-label="Menu"><span></span></button>
   <nav aria-label="Hlavní navigace">
-    <a href="#barvy">Jak číst</a>
-    <a href="#mapa">Mapa</a>
-    <a href="#plan">Plán zefektivnění</a>
-    <a href="#osa">Časová osa</a>
-    <a href="#vize">Vize po 2035</a>
+    <a href="/">Příběh</a><a href="/mapa.html">Mapa</a><a href="/plan.html">Plán do 2035</a><a href="/vize.html">Vize po 2035</a><a href="/analyza.html">Proč a pro koho</a>
   </nav>
-  <span class="nav-bar" id="navBar"></span>
 </header>
-
 <main>
-
-<!-- ÚVOD -->
-<section class="hero" id="uvod">
-  <div class="hero-img" id="heroImg"><img src="img/hero.jpg" alt="Brána areálu Zastávka večer, s rozsvíceným nápisem"></div>
-  <div class="hero-in wrap">
-    <p class="kicker reveal">Areál Za Zastávkou 377 · Praha – Dolní Měcholupy</p>
-    <h1 class="reveal">Vize a Plán rozvoje<br>areálu Zastávka</h1>
-    <p class="hero-sub reveal">Co se v areálu může udělat do konce pachtu v roce 2035 a kam může dorůst potom. Na jedné mapě, v čase, s vizualizacemi.</p>
-    <dl class="hero-stats reveal">
-      <div><dt><span data-count="33000" data-fmt="space">33 000</span> m²</dt><dd>plocha areálu, jeden oplocený celek</dd></div>
-      <div><dt><span data-count="26">26</span> modulů</dt><dd>celá vize rozvoje</dd></div>
-      <div><dt><span data-count="7">7</span> modulů</dt><dd>Plán zefektivnění do konce pachtu</dd></div>
-      <div><dt>1. 3. <span data-count="2035" data-plain>2035</span></dt><dd>konec pachtu</dd></div>
-    </dl>
+<section class="hero">
+  <img src="/img/hero.jpg" alt="Brána areálu Zastávka večer, s rozsvíceným nápisem">
+  <div class="hero-in">
+    <p class="kick">Praha – Dolní Měcholupy · Vize a Plán rozvoje</p>
+    <h1>Areál Zastávka<span>dnes, 2035 a dál</span></h1>
+    <div class="hero-row"><a class="chip fill" href="#pribeh">Projít proměnu</a><a class="chip" href="/mapa.html">Otevřít mapu</a><a class="chip" href="/plan.html">Plán do 2035</a></div>
   </div>
-  <a class="hero-down" href="#barvy" aria-label="Pokračovat dolů"><span></span></a>
+  <a class="hero-down" href="#pribeh" aria-label="Posunout dolů"></a>
 </section>
 
-<!-- JAK ČÍST -->
-<section class="sec" id="barvy">
+<section class="story" id="pribeh">
+  <div class="steps">
+    <div class="step x" data-yr="Dnes" data-show=""><time>Dnes</time><h2>33 000 m², patnáct objektů, jedna brána</h2>
+      <p>Haly, dva domečky, garáže a volné plochy. Funguje tu sběrný dvůr a desítky menších firem. Za posledních třicet let se do areálu investovalo jen minimum a je to vidět na střechách, plochách i rozvodech.</p></div>
+    <div class="step g" data-yr="2027" data-show="0,A,B,C,E,F"><time>2027</time><h2>Opravy, sklady a jednotný vzhled</h2>
+      <p>Opravené domečky, zateplená hala č. 5, malé sklady nad garážemi, nová vrátnice, příprava nabíjení a značení celého areálu.</p>
+      <div class="mods" data-mods="0,A,B,C,E,F"></div></div>
+    <div class="step g" data-yr="2028" data-show="0,A,B,C,D,E,F"><time>2028</time><h2>Nová hala č. 10</h2>
+      <p>Montovaná zateplená hala na dnes nevyužité ploše. Nejdéle trvá povolování, protože pod pozemkem vede kolektor a vedle je dráha.</p>
+      <div class="mods" data-mods="D"></div></div>
+    <div class="step x" data-yr="2028–2035" data-show="0,A,B,C,D,E,F"><time>2028–2035</time><h2>Areál pracuje, velké stavby čekají</h2>
+      <p>Opravené objekty se pronajímají a z vyšších tržeb pachtýř platí pachtovné, které od roku 2030 vzroste o 30 %.</p>
+      <div class="why"><b>Proč v těchto letech nepřibude nic dalšího</b>
+        <p>Do konce pachtu zbývá příliš krátká doba. Stavba v cizím majetku se odepisuje třicet let, do března 2035 se stihne jen malá část a zbytek se při předání obci musí dodanit. Kanalizace, sítě nebo nové haly se proto v pachtu nedají zaplatit a navrhujeme je až na dobu po něm, kdy o nich rozhoduje obec.</p></div></div>
+    <div class="step x" data-yr="1. 3. 2035" data-show="0,A,B,C,D,E,F"><time>1. 3. 2035</time><h2>Konec pachtu</h2>
+      <p>Obci zůstanou opravené domečky, zateplená hala, nová hala č. 10, připravené místo pro sklady a přípojka pro nabíjení. Všechno je jejím majetkem od první cihly a z poloviny to zaplatil pachtýř.</p></div>
+    <div class="step o" data-yr="po 2035" data-show="0,A,B,C,D,E,F,vA,vB"><time>Po 2035</time><h2>Sítě a služba městu</h2>
+      <p>Nejdřív kanalizace, voda, energetika a nové plochy. Na ně navazuje dvakrát větší sběrný dvůr a reuse centrum, kam lidé odvezou použitelné věci a materiál místo do odpadu.</p>
+      <div class="mods" data-mods="vA,vB"></div></div>
+    <div class="step o" data-yr="po 2035" data-show="0,A,B,C,D,E,F,vA,vB,vC,vJ,sA,sB,sC,sD,sE,sG"><time>Vstup a vzhled</time><h2>Recepce, komín a jednotné haly</h2>
+      <p>Důstojný vstup s recepcí, nasvícený komín s nápisem ZASTÁVKA jako orientační bod a stávající haly v jednotném vzhledu. Modře jsou objekty, které zůstávají a dostanou nový plášť a značení.</p>
+      <div class="mods" data-mods="vC,vJ,sB,sG"></div></div>
+    <div class="step o" data-yr="po 2035" data-show="0,A,B,C,D,E,F,vA,vB,vC,vJ,sA,sB,sC,sD,sE,sG,vE,vF"><time>Campus</time><h2>Smart Campus a Řemeslný HUB</h2>
+      <p>Podél ulice malé jednotky od 50 m² se zázemím a zelení pro řemeslníky, e-shopy a dílny. Navazuje na sklady u garáží, které poptávku ověří už v době pachtu.</p>
+      <div class="mods" data-mods="vE,vF"></div></div>
+    <div class="step o" data-yr="2040+" data-show="*"><time>2040+</time><h2>Nové haly v zadní části</h2>
+      <p>Vysoké zateplené haly pro sklad i natáčení místo dožilých plechových. Pořadí je pevné, roky jsou orientační.</p>
+      <div class="mods" data-mods="vG,vH,vI,vK"></div></div>
+  </div>
+  <div class="pin"><div class="pin-in">
+    <svg viewBox="0 0 1120 934" class="dk" id="svg" role="img" aria-label="Mapa areálu, bloky se rozsvěcují podle roku"></svg>
+    <span class="pin-yr" id="yr">Dnes</span>
+    <div class="pin-lg"><span><i style="background:var(--g)"></i>Plán do 2035</span><span><i style="background:var(--o)"></i>Vize po 2035</span><span><i style="background:var(--b)"></i>Stávající objekty po 2035</span></div>
+  </div></div>
+</section>
+
+<section class="hub" style="background:var(--bg);color:var(--ink)">
   <div class="wrap">
-    <p class="kicker dark reveal">Jak číst</p>
-    <h2 class="reveal">Areál je rozdělený na 26 modulů ve třech barvách</h2>
-    <div class="legend3">
-      <a class="lg lg-g reveal" href="#plan">
-        <span class="lg-n">7</span>
-        <h3>Plán zefektivnění podle pachtovní smlouvy</h3>
-        <p>Moduly do konce pachtu. O nich městská část rozhoduje teď; náklady se dělí napůl.</p>
-        <span class="lg-more">Sedm modulů</span>
-      </a>
-      <a class="lg lg-o reveal" href="#vize">
-        <span class="lg-n">13</span>
-        <h3>Dlouhodobá vize po roce 2035</h3>
-        <p>Sítě, služba městu, campus a nové haly. Katalog k diskuzi, bez cen a bez závazku.</p>
-        <span class="lg-more">Katalog vize</span>
-      </a>
-      <a class="lg lg-b reveal" href="#mapa" data-filter="b">
-        <span class="lg-n">6</span>
-        <h3>Stávající objekty</h3>
-        <p>Haly a zázemí, které zůstávají a sjednotí se vzhledem podle identity areálu.</p>
-        <span class="lg-more">Na mapě</span>
-      </a>
+    <div class="hub-h"><div><p class="kick">Prozkoumejte</p><h2>Všechno o areálu na jednom místě</h2></div><p>Klikací mapa s 27 moduly, sedm modulů plánu do roku 2035, katalog vize a odpovědi na to, proč a pro koho se areál mění.</p></div>
+    <div class="bento">
+      <a class="t s7 r4 t-pad rv" href="/plan.html"><span class="arr">→</span><p class="kick" style="color:var(--g)">Plán zefektivnění podle pachtovní smlouvy</p><h3>7 modulů do konce pachtu</h3><div class="ml" id="ml"></div></a>
+      <a class="t s5 r4 t-map rv" href="/mapa.html"><svg viewBox="0 0 1120 934" preserveAspectRatio="xMidYMid slice" id="tmap"></svg><span class="arr">→</span><div class="cap"><b>Klikací mapa</b><span>27 modulů ve třech barvách</span></div></a>
+      <div class="t s4 r2 t-pad rv"><div class="ring"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="50"/><circle class="fg" id="fg" cx="60" cy="60" r="50"/></svg><div><b>19,3 z 20 mil. Kč</b><span>horní odhad sedmi modulů proti limitu smlouvy, bez DPH, napůl obec a pachtýř</span></div></div></div>
+      <div class="t s4 r2 t-pad t-dark rv"><p class="kick">Plocha areálu</p><p class="big" style="color:#fff;margin-top:14px">33 000 m²</p><p>jeden oplocený celek, jedna brána</p></div>
+      <a class="t s4 r2 t-pad t-brand rv" href="/analyza.html"><span class="arr">→</span><p class="kick">Proč a pro koho</p><h3>Silné a slabé stránky, nájemci, konkurence a strategie Prahy</h3></a>
+      <a class="t s4 r3 t-img rv" href="" data-mod="vA"><img src="/img/vize_sberny_dvur.jpg" alt=""><span class="arr">→</span><div class="in"><span class="pill o">po 2035</span><h3>Větší sběrný dvůr</h3><p>asi 2 459 m² místo dnešních 1 261 m²</p></div></a>
+      <a class="t s4 r3 t-img rv" href="" data-mod="vE"><img src="/img/vize_ulice.jpg" alt=""><span class="arr">→</span><div class="in"><span class="pill o">po 2035</span><h3>Smart Campus</h3><p>malé jednotky 50–150 m² podél ulice</p></div></a>
+      <a class="t s4 r3 t-img rv" href="" data-mod="vJ"><img src="/img/komin_noc.jpg" alt="" style="object-position:80% 40%"><span class="arr">→</span><div class="in"><span class="pill o">po 2035</span><h3>Komín jako orientační bod</h3><p>nasvícený nápis ZASTÁVKA</p></div></a>
     </div>
   </div>
 </section>
 
-<!-- MAPA -->
-<section class="sec sec-map" id="mapa">
+<section class="hz" id="vize">
+  <div class="hz-st"><h2>Jak to může vypadat <em>po roce 2035</em></h2><div class="track" id="track"></div></div>
+</section>
+
+<section class="bas" id="pred-po">
   <div class="wrap">
-    <p class="kicker dark reveal">Mapa areálu</p>
-    <h2 class="reveal">Klikněte na blok a uvidíte, co se v něm chystá</h2>
-    <div class="chips reveal" role="tablist" aria-label="Filtr mapy">
-      <button class="chip on" data-filter="all" role="tab" aria-selected="true">Celá vize</button>
-      <button class="chip chip-g" data-filter="g" role="tab" aria-selected="false">Plán zefektivnění</button>
-      <button class="chip chip-o" data-filter="o" role="tab" aria-selected="false">Vize po 2035</button>
-      <button class="chip chip-b" data-filter="b" role="tab" aria-selected="false">Stávající objekty</button>
-    </div>
-    <div class="map-wrap reveal">
-      <div class="map" id="map">
-        <svg viewBox="0 0 1120 934" id="mapSvg" role="img" aria-label="Letecký snímek areálu s vyznačenými moduly">
-          <image href="img/mapa_base.jpg" width="1120" height="934"/>
-          <g id="mapBlocks"></g>
-          <g id="mapLabels"></g>
-        </svg>
-        <div class="map-tip" id="mapTip" hidden></div>
-      </div>
-      <aside class="map-panel" id="mapPanel" aria-live="polite">
-        <div class="mp-empty">
-          <p class="mp-h">Vyberte blok na mapě</p>
-          <p>Zelené bloky jsou Plán zefektivnění do roku 2035, oranžové dlouhodobá vize, modré stávající objekty.</p>
-          <p class="mp-note">Kanalizace, energetika, zpevněné plochy a identita se týkají celého areálu, proto na mapě nejsou.</p>
-        </div>
-      </aside>
-    </div>
+    <p class="kick" style="color:var(--brand)">Dnes a návrh</p>
+    <h2>Táhněte a porovnejte</h2>
+    <p>Fotomontáže do dnešních fotek. Garáže zůstanou garážemi, nad nimi a za nimi přibudou malé sklady a vrátnice dostane barvy areálu.</p>
+    <div class="ba-grid" id="bag"></div>
   </div>
 </section>
 
-<!-- PLÁN ZEFEKTIVNĚNÍ -->
-<section class="sec sec-plan" id="plan">
-  <div class="wrap">
-    <p class="kicker reveal">Plán zefektivnění podle pachtovní smlouvy</p>
-    <h2 class="reveal">Sedm modulů do konce pachtu, pod limitem 20 milionů</h2>
-    <p class="lead reveal">Městská část vyzvala pachtýře k předložení plánu podle pachtovní smlouvy. Plán podáváme datovou schránkou do konce roku 2026. Každý modul je samostatný a obec si vybírá, co a v jakém rozsahu se udělá.</p>
-
-    <div class="limit reveal" id="limit">
-      <div class="limit-top">
-        <div><span class="big">14,35–19,3</span> mil. Kč</div>
-        <p>bez DPH včetně rezerv, náklady napůl s obcí</p>
-      </div>
-      <div class="limit-bar" role="img" aria-label="Horní odhad 19,3 milionu proti limitu 20 milionů korun">
-        <i style="--w:.4" title="0 Identita">0</i><i style="--w:1.6">A</i><i style="--w:2.7">B</i><i style="--w:2.3">C</i><i style="--w:7.4">D</i><i style="--w:3.4">E</i><i style="--w:1.5">F</i><b style="--w:.7"></b>
-      </div>
-      <div class="limit-axis"><span>0</span><span class="lim">limit 20 mil. Kč</span></div>
-    </div>
-
-    <div class="rules reveal">
-      <div><b>Napůl</b><span>investice hradí obec a pachtýř rovným dílem</span></div>
-      <div><b>20 mil. Kč</b><span>limit plánu podle smlouvy, bez DPH</span></div>
-      <div><b>90 dní</b><span>lhůta obce k rozhodnutí</span></div>
-      <div><b>Po modulech</b><span>obec si vybírá rozsah</span></div>
-    </div>
-
-    <div class="cards" id="cards"></div>
-  </div>
+<section class="end">
+  <h2>Sedm modulů teď, zbytek jako katalog k diskuzi.</h2>
+  <a class="btn" href="/plan.html">Plán do 2035</a><a class="btn gh" href="/mapa.html">Klikací mapa</a><a class="btn gh" href="/vize.html">Vize po 2035</a>
 </section>
-
-<!-- PŘED A PO -->
-<section class="sec" id="pred-po">
-  <div class="wrap">
-    <p class="kicker dark reveal">Dnes a po úpravě</p>
-    <h2 class="reveal">Posuňte jezdcem a porovnejte</h2>
-    <p class="lead dark reveal">Fotomontáže do dnešních fotek: garáže zůstávají, nad nimi a za nimi přibudou malé sklady, vrátnice dostane barvy areálu.</p>
-    <div class="ba-grid">
-      <figure class="ba ba-wide reveal" data-ba>
-        <img src="img/garaze_dnes.jpg" alt="Garáže dnes" class="ba-a">
-        <div class="ba-b"><img src="img/garaze_navrh.jpg" alt="Návrh: garáže s patrem skladových kontejnerů"></div>
-        <span class="ba-l">Dnes</span><span class="ba-r">Návrh</span>
-        <input type="range" min="0" max="100" value="50" aria-label="Porovnání dnes a návrh, garáže">
-        <span class="ba-h" aria-hidden="true"></span>
-        <figcaption><span class="k k-g">E</span>Dlouhý blok garáží s kontejnery v patře</figcaption>
-      </figure>
-      <figure class="ba reveal" data-ba>
-        <img src="img/garaze2_dnes.jpg" alt="Krátký blok garáží dnes" class="ba-a">
-        <div class="ba-b"><img src="img/garaze2_navrh.jpg" alt="Návrh: krátký blok garáží s kontejnery E01 až E05"></div>
-        <span class="ba-l">Dnes</span><span class="ba-r">Návrh</span>
-        <input type="range" min="0" max="100" value="50" aria-label="Porovnání dnes a návrh, krátký blok garáží">
-        <span class="ba-h" aria-hidden="true"></span>
-        <figcaption><span class="k k-g">E</span>Krátký blok garáží</figcaption>
-      </figure>
-      <figure class="ba reveal" data-ba>
-        <img src="img/vratnice_dnes.jpg" alt="Vrátnice dnes" class="ba-a">
-        <div class="ba-b"><img src="img/vratnice_navrh.jpg" alt="Návrh: vrátnice v barvách areálu"></div>
-        <span class="ba-l">Dnes</span><span class="ba-r">Návrh</span>
-        <input type="range" min="0" max="100" value="50" aria-label="Porovnání dnes a návrh, vrátnice">
-        <span class="ba-h" aria-hidden="true"></span>
-        <figcaption><span class="k k-g">0</span><span class="k k-g">E</span>Vrátnice u vjezdu</figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<!-- ČASOVÁ OSA -->
-<section class="sec sec-dark" id="osa">
-  <div class="wrap">
-    <p class="kicker reveal">Časová osa</p>
-    <h2 class="reveal">Od podání plánu po areál pro další generaci</h2>
-    <ol class="tl" id="tl">
-      <li class="tl-g reveal"><time>12/2026</time><div><h3>Podání plánu</h3><p>Plán zefektivnění podáváme městské části datovou schránkou.</p></div></li>
-      <li class="tl-g reveal"><time>2027</time><div><h3>Rozhodnutí a první moduly</h3><p>Obec rozhodne do 90 dní. Jako první identita areálu, příprava nabíjení do 6/2027.</p></div></li>
-      <li class="tl-g reveal"><time>12/2027</time><div><h3>Hotové moduly 0, A, B, C, E</h3><p>Opravené domečky, zateplená hala č. 5, sklady u garáží a nová vrátnice.</p></div></li>
-      <li class="tl-g reveal"><time>6/2028</time><div><h3>Hala č. 10</h3><p>Nová hala stojí; nejdéle trvá povolování.</p></div></li>
-      <li class="tl-g reveal"><time>2030</time><div><h3>Pachtovné vyšší o 30 %</h3><p>Vyšší tržby z opraveného areálu umožní pachtýři platit zvýšené pachtovné.</p></div></li>
-      <li class="tl-x reveal"><time>1. 3. 2035</time><div><h3>Konec pachtu</h3><p>Obci zůstanou opravené objekty, nová hala a připravená místa pro sklady a nabíjení.</p></div></li>
-      <li class="tl-o reveal"><time>po 2035</time><div><h3>Sítě a služba městu</h3><p>Kanalizace, energetika a plochy, větší sběrný dvůr a reuse centrum.</p></div></li>
-      <li class="tl-o reveal"><time>2040+</time><div><h3>Campus a nové haly</h3><p>Malé jednotky podél ulice, nové zateplené haly a jednotný vzhled celého areálu.</p></div></li>
-    </ol>
-  </div>
-</section>
-
-<!-- VIZE -->
-<section class="sec" id="vize">
-  <div class="vize-band reveal"><img src="img/vize_brana.jpg" alt="Ilustrační vizualizace: vjezd do areálu s jednotným značením a kontejnerovými objekty"><span>Ilustrační vizualizace</span></div>
-  <div class="wrap">
-    <p class="kicker dark reveal">Vize po roce 2035</p>
-    <h2 class="reveal">Katalog k diskuzi, ne hotové rozhodnutí</h2>
-    <p class="lead dark reveal">Oranžové a modré moduly nejsou součástí plánu ani limitu a městská část se jimi k ničemu nezavazuje. Chceme je s ní probrat, i s nápady, které v katalogu zatím nejsou. Pro dnešek z nich plyne jen to, že se v areálu nemá dělat nic, co by je znemožnilo.</p>
-    <div class="vgal" id="vgal"></div>
-    <div class="cat" id="cat"></div>
-  </div>
-</section>
-
-<!-- PŘÍNOS -->
-<section class="sec sec-gain" id="prinos">
-  <div class="wrap gain">
-    <div>
-      <p class="kicker dark reveal">Co tím městská část získá</p>
-      <h2 class="reveal">Opravený majetek, z poloviny zaplacený pachtýřem</h2>
-      <ul class="gain-list">
-        <li class="reveal"><b>Opravené objekty a novou halu</b> v majetku obce od začátku</li>
-        <li class="reveal"><b>Připravená místa</b> pro sklady a nabíjení, která zůstanou obci i po pachtu</li>
-        <li class="reveal"><b>Areál s jednotnou identitou</b> a čitelným vstupem místo anonymní průmyslové plochy</li>
-        <li class="reveal"><b>Pachtovné vyšší o 30 % od roku 2030</b>, které pachtýř zaplatí z vyšších tržeb opraveného areálu</li>
-        <li class="reveal"><b>Rozhodování po částech</b>: obec si vybírá rozsah a výhled ji k ničemu nezavazuje</li>
-      </ul>
-    </div>
-    <figure class="gain-fig reveal"><img src="img/vjezd.jpg" alt="Fotomontáž: vrátnice v barvách areálu, nová brána a garáže s kontejnery v patře"><figcaption>Fotomontáž: vrátnice, brána a kontejnery nad garážemi</figcaption></figure>
-  </div>
-</section>
-
 </main>
-
-<footer class="foot">
-  <div class="wrap foot-in">
-    <img src="img/logo_white.png" alt="Areál Zastávka" class="foot-logo">
-    <p>Vize a Plán rozvoje areálu Zastávka. Jeho součástí je Plán zefektivnění podle pachtovní smlouvy, který pachtýř podává Městské části Praha – Dolní Měcholupy. Čísla jsou odhady v Kč bez DPH, ceny 2026. Vizualizace a fotomontáže jsou ilustrační.</p>
-    <p class="foot-s">Stav k 16. 12. 2026 · <a class="foot-hist" href="/historie-03-2026/index.html">Historie diskuze 03/2026</a></p>
-  </div>
-</footer>
-
-<!-- DETAIL -->
-<div class="dr-bg" id="drBg" hidden></div>
-<aside class="dr" id="dr" aria-modal="true" role="dialog" aria-labelledby="drTitle" hidden>
-  <button class="dr-x" id="drX" aria-label="Zavřít detail">×</button>
-  <div class="dr-in" id="drIn"></div>
-</aside>
-
-<script src="data.js"></script>
-<script src="app.js"></script>
+<footer class="ft"><div class="wrap ft-in">
+  <img src="/img/logo_white.png" alt="Areál Zastávka">
+  <div><p>Vize a Plán rozvoje areálu Zastávka, Za Zastávkou 377, Praha – Dolní Měcholupy. Jeho součástí je Plán zefektivnění podle pachtovní smlouvy, který pachtýř podává městské části. Čísla jsou odhady v Kč bez DPH v cenách roku 2026, vizualizace a fotomontáže jsou ilustrační. Stav k 16. 12. 2026.</p>
+  <a class="hist" href="/historie-03-2026/index.html">Historie diskuze 03/2026</a></div>
+  <nav><a href="/">Příběh</a><a href="/mapa.html">Mapa</a><a href="/plan.html">Plán do 2035</a><a href="/vize.html">Vize po 2035</a><a href="/analyza.html">Proč a pro koho</a></nav>
+</div></footer>
+<script src="/data.js"></script><script src="/site.js"></script>
+<script>
+(function(){
+  var ids=function(s){return s==='*'?null:s.split(',').filter(Boolean).map(function(x){return /^[0A-F]$/.test(x)?x:x})};
+  var map=buildMap(document.getElementById('svg'));
+  var steps=[].slice.call(document.querySelectorAll('.step')),cur=null,yr=document.getElementById('yr');
+  function apply(st){var l=ids(st.dataset.show);map.show(function(m){return !l||l.indexOf(m.id)>=0});yr.textContent=st.dataset.yr}
+  function act(){var a=steps[0];steps.forEach(function(s){if(s.getBoundingClientRect().top<innerHeight*.55)a=s});
+    if(a!==cur){cur=a;steps.forEach(function(s){s.classList.toggle('on',s===a)});apply(a)}}
+  addEventListener('scroll',act,{passive:true});act();
+  document.querySelectorAll('[data-mods]').forEach(function(d){d.innerHTML=d.dataset.mods.split(',').map(function(id){var m=MOD(id);
+    return '<a href="'+HREF(m)+'"><i style="background:var(--'+m.phase+')">'+m.code+'</i>'+m.name+'</a>'}).join('')});
+  document.querySelectorAll('[data-mod]').forEach(function(a){a.href=HREF(MOD(a.dataset.mod))});
+  buildMap(document.getElementById('tmap'),{click:false});
+  document.getElementById('ml').innerHTML=MODS('g').map(function(m){return '<span class="m"><i>'+m.code+'</i><span><b>'+m.name+'</b><small>'+m.cost+' mil. Kč · hotovo '+m.done+'</small></span></span>'}).join('');
+  var fg=document.getElementById('fg');new IntersectionObserver(function(e,o){if(e[0].isIntersecting){fg.style.strokeDashoffset=314.16*(1-19.3/20);o.disconnect()}}).observe(fg);
+  var T=document.getElementById('track');
+  MODS(function(m){return m.phase==='o'&&m.img}).forEach(function(m){T.insertAdjacentHTML('beforeend','<a class="sl" href="'+HREF(m)+'"><img src="'+SRC(m.img)+'" alt="" loading="lazy"><b><span class="k">'+m.code+'</span>'+m.name+'</b><span>'+m.tag+'</span></a>')});
+  var hz=document.querySelector('.hz');
+  function hs(){if(innerWidth<=900)return;var r=hz.getBoundingClientRect(),max=T.scrollWidth-innerWidth+innerWidth*.06,p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));T.style.transform='translateX('+(-p*max)+'px)'}
+  addEventListener('scroll',hs,{passive:true});hs();
+  document.getElementById('bag').innerHTML=
+    baHTML('img/garaze_dnes.jpg','img/garaze_navrh.jpg','Garáže s patrem skladových kontejnerů','wide').replace('</figure>','<figcaption>E · Dlouhý blok garáží</figcaption></figure>')+
+    baHTML('img/garaze2_dnes.jpg','img/garaze2_navrh.jpg','Krátký blok garáží s kontejnery').replace('</figure>','<figcaption>E · Krátký blok garáží</figcaption></figure>')+
+    baHTML('img/vratnice_dnes.jpg','img/vratnice_navrh.jpg','Vrátnice v barvách areálu').replace('</figure>','<figcaption>0 · E · Vrátnice u vjezdu</figcaption></figure>')+
+    baHTML('img/komin_den.jpg','img/komin_noc.jpg','Nasvícený komín v noci','wide').replace('>Dnes<','>Den<').replace('>Návrh<','>Noc<').replace('</figure>','<figcaption>J · Komín ve dne a v noci, po 2035</figcaption></figure>');
+  initBA();reveal();
+})();
+</script>
 </body>
 </html>
