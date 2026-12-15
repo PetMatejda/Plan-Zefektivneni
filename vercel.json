@@ -1,0 +1,44 @@
+{
+  "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/plan/:id",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/vize/:id",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/objekty/:id",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/img/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    },
+    {
+      "source": "/historie-03-2026/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/historie-03-2026",
+      "destination": "/historie-03-2026/index.html",
+      "permanent": false
+    }
+  ]
+}

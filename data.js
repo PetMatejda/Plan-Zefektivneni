@@ -1,0 +1,117 @@
+/* Obsah webu. Jen údaje určené veřejnosti: bez jmen nájemců, osob a interních kalkulací. */
+window.AREAL = {
+  poly: {"gE": "108,136 111,127 128,108 135,101 142,102 256,208 255,217 229,246 221,246 108,139", "gA": "848,497 875,461 887,464 900,477 870,516 864,516 848,502", "gB": "774,527 776,520 794,500 802,501 830,524 828,533 807,554 799,553 774,529", "gC": "907,669 976,592 988,596 1018,621 1024,632 958,712 949,711 907,674", "gF": "691,689 744,633 765,649 771,655 772,663 719,717", "gD": "724,720 753,690 791,723 791,731 769,757 764,757 724,722", "gE2": "871,726 898,696 914,711 888,741 871,728", "oC": "86,112 112,80 118,80 133,94 106,130 100,130 86,117", "oA": "12,188 30,106 36,102 245,308 245,312 213,346 194,365 189,365 12,193", "oE": "230,250 259,217 267,220 716,630 714,639 705,649 679,675 674,675 230,253", "oB": "197,367 247,315 252,315 295,352 299,360 249,419 236,412 199,375 197,368", "oF": "252,422 294,371 301,364 306,364 749,779 748,789 715,831 708,833 476,642 252,426", "oH": "776,616 854,530 865,534 921,585 919,593 851,673 842,679 776,622", "oI": "703,598 757,541 767,544 786,563 786,568 730,623 724,623 703,604", "oK": "756,686 775,661 781,661 819,695 804,716 795,720 756,688", "oG": "731,839 807,748 815,749 902,830 900,837 830,920 818,915 731,843", "bC": "887,501 904,478 909,478 982,538 981,545 957,568 942,559 887,503", "bG": "973,558 974,553 984,550 1002,554 1001,561 990,573 973,561", "bD": "914,628 960,578 965,577 974,584 973,591 928,641 914,633", "bE": "959,715 1027,634 1035,635 1046,644 1046,650 977,730 971,730 959,720", "bB": "890,743 916,713 944,735 941,745 921,767 914,767 890,745", "bA": "841,755 866,730 915,772 915,779 889,804 841,763", "nJ": "818,505 824,496 829,496 845,508 845,514 838,523 818,510"},
+
+  modules: [
+    /* ZELENÁ: Plán zefektivnění podle pachtovní smlouvy */
+    { id:'0', phase:'g', code:'0', path:'plan/0', polys:[],
+      name:'Identita areálu', where:'celý areál',
+      tag:'Jeden název, jedno značení, čitelný vstup',
+      cost:'0,3–0,4', done:'12/2027',
+      img:'img/vratnice_navrh.jpg', alt:'Návrh vrátnice v barvách areálu s nápisem Areál Zastávka',
+      points:[
+        'Manuál areálu: název, logo, barvy, písmo a pravidla značení',
+        'Vjezdová tabule s mapou, označení 15 objektů, směrovky a parkování',
+        'Odsouhlasí se jako první, protože určuje vzhled všech dalších modulů'
+      ],
+      gallery:[['img/hero.jpg','Vjezd do areálu dnes večer'],['img/vratnice_navrh.jpg','Návrh vrátnice v barvách areálu']]
+    },
+    { id:'A', phase:'g', code:'A', path:'plan/a', polys:['gA'],
+      name:'HO č. 1, žlutý domeček', where:'kanceláře v přízemí',
+      tag:'Přízemí připravené pro kanceláře',
+      cost:'1,2–1,6', done:'12/2027',
+      points:[
+        'Podhledy, elektro, sanita a nové dveře v přízemí',
+        'Rozvody vody v celém domě',
+        'Oprava venkovních schodů',
+        'Účel užívání se nemění'
+      ]
+    },
+    { id:'B', phase:'g', code:'B', path:'plan/b', polys:['gB'],
+      name:'HO č. 2, červený domeček', where:'z ubytovny kanceláře',
+      tag:'Prázdná ubytovna se mění na kanceláře',
+      cost:'2,0–2,7', done:'12/2027',
+      img:'img/ho2_1np.jpg', alt:'Půdorys 1. NP HO č. 2 s kancelářemi',
+      points:[
+        '316 m² na dvou podlažích, dnes prakticky prázdné',
+        'Kanceláře, zasedačka a sociální zázemí, místnosti dohromady asi 260 m²',
+        'Potřebuje změnu užívání a požárně bezpečnostní řešení',
+        'Lze realizovat samostatně, nezávisle na hale č. 10'
+      ],
+      gallery:[['img/ho2_1np.jpg','Návrh dispozice, 1. NP'],['img/ho2_2np.jpg','Návrh dispozice, 2. NP']]
+    },
+    { id:'C', phase:'g', code:'C', path:'plan/c', polys:['gC'],
+      name:'Hala č. 5', where:'zateplení',
+      tag:'Zateplená hala místo plechové skořápky',
+      cost:'1,7–2,3', done:'12/2027',
+      img:'img/hala5.jpg', alt:'Interiér haly č. 5: ocelová konstrukce a plechová střecha bez zateplení',
+      points:[
+        'Zateplení střechy, 800 m²',
+        'Zateplení stěn, které nesousedí s jinými prostory',
+        'Po posouzení i výměna oken a dveří; rozsah určí projekt'
+      ],
+      gallery:[['img/hala5.jpg','Hala č. 5 dnes']]
+    },
+    { id:'D', phase:'g', code:'D', path:'plan/d', polys:['gD'],
+      name:'Hala č. 10', where:'nová hala',
+      tag:'Nová zateplená hala na nevyužité ploše',
+      cost:'6,0–7,4', done:'6/2028',
+      img:'img/hala10_2.jpg', alt:'Vizualizace nové montované haly v antracitu s oranžovým pásem u vrat',
+      points:[
+        'Montovaná zateplená hala 20 × 13 m, asi 260 m², v barvách areálu',
+        'Stojí jižně od haly č. 1 u hlavní ulice areálu',
+        'Nejdéle trvá povolování, 6 až 11 měsíců kvůli kolektoru pod pozemkem a ochrannému pásmu dráhy',
+        'Samotná montáž zabere 13 týdnů'
+      ],
+      gallery:[['img/hala10_1.jpg','Pohled od hlavní ulice areálu'],['img/hala10_2.jpg','Od parkoviště'],['img/hala10_3.jpg','Od boční komunikace']]
+    },
+    { id:'E', phase:'g', code:'E', path:'plan/e', polys:['gE','gE2'],
+      name:'Kontejnery u garáží a vedle HO č. 3', where:'malé sklady a nová vrátnice',
+      tag:'21 malých skladů nad garážemi a za nimi',
+      cost:'2,2–3,4', done:'12/2027',
+      img:'img/e_garaze.jpg', alt:'Fotomontáž: garáže s patrem antracitových skladových kontejnerů',
+      points:[
+        'Garáže zůstávají; za ně přijde řada kontejnerů, nad ně patro na samostatné ocelové konstrukci',
+        '24 kontejnerů 20′ u garáží, 21 jednotek k pronájmu, asi 330 m²',
+        'Další až 4 kontejnery na zpevněné ploše vedle HO č. 3',
+        'U vjezdu nová vrátnice v barvách areálu',
+        'Obci zůstane připravené místo, konstrukce a vrátnice'
+      ],
+      gallery:[['img/e_garaze.jpg','Fotomontáž do dnešní fotky'],['img/e_konstrukce.jpg','Koncepční schéma konstrukce, ne projekt'],['img/vjezd.jpg','Vrátnice, brána a kontejnery nad garážemi']]
+    },
+    { id:'F', phase:'g', code:'F', path:'plan/f', polys:['gF'],
+      name:'Příprava nabíjení', where:'u trafostanice',
+      tag:'Čtyři nabíjecí místa: v noci tahače, přes den auta',
+      cost:'0,95–1,5', done:'6/2027',
+      points:[
+        'Příprava pro dvě nabíjecí stanice se čtyřmi místy za trafostanicí',
+        'Kabely, řízení výkonu, měřicí transformátory, základy, obrubník a zpevněná plocha',
+        'Stanice samotné pořizuje a provozuje pachtýř, mimo plán i limit',
+        'Po skončení pachtu zůstane přípojka a obě stání obci'
+      ],
+      day:true
+    },
+
+    /* ORANŽOVÁ: dlouhodobá vize po roce 2035, katalog k diskuzi */
+    { id:'v0', phase:'o', code:'0', path:'vize/0', polys:[], group:'Základ: sítě a plochy', name:'Kanalizace a voda', where:'celý areál', tag:'Bez kanalizace nejde nabídnout nic se zázemím, proto jde první' },
+    { id:'v1', phase:'o', code:'1', path:'vize/1', polys:[], group:'Základ: sítě a plochy', name:'Energetika', where:'celý areál', tag:'Kapacita pro haly, nabíjení a střešní fotovoltaiku' },
+    { id:'v2', phase:'o', code:'2', path:'vize/2', polys:[], group:'Základ: sítě a plochy', name:'Zpevněné plochy', where:'celý areál', tag:'Komunikace a plochy až po uložení sítí' },
+    { id:'vA', phase:'o', code:'A', path:'vize/a', polys:['oA'], group:'Služba městu', name:'Sběrný dvůr', where:'podél kolejí', tag:'Větší sběrný dvůr, asi 2 459 m² místo dnešních 1 261 m²' },
+    { id:'vB', phase:'o', code:'B', path:'vize/b', polys:['oB'], group:'Služba městu', name:'Reuse centrum', where:'vedle sběrného dvora', tag:'Věci k dalšímu použití místo do odpadu, asi 1 087 m²' },
+    { id:'vC', phase:'o', code:'C', path:'vize/c', polys:['oC'], group:'Zázemí a vzhled', name:'Recepce u vjezdu', where:'u brány', tag:'Jedno místo, kde návštěva zjistí, kam jet' },
+    { id:'vE', phase:'o', code:'E', path:'vize/e', polys:['oE'], group:'Campus a HUB', name:'Campus', where:'podél ulice Za Zastávkou', tag:'Malé jednotky 50–150 m² pro řemesla a firmy, navazuje na kontejnery u garáží', img:'img/vize_campus.jpg' },
+    { id:'vF', phase:'o', code:'F', path:'vize/f', polys:['oF'], group:'Campus a HUB', name:'Řemeslný HUB', where:'mezi ulicí a kolejemi', tag:'Dílny a sklady s vlastním vjezdem a zázemím', img:'img/vize_brana.jpg' },
+    { id:'vG', phase:'o', code:'G', path:'vize/g', polys:['oG'], group:'Nové haly', name:'Nová hala G', where:'zadní část areálu', tag:'Zateplená hala pro více využití' },
+    { id:'vH', phase:'o', code:'H', path:'vize/h', polys:['oH'], group:'Nové haly', name:'Nová hala s patrem H', where:'místo hlavní budovy', tag:'Hala s kancelářemi v patře uprostřed areálu' },
+    { id:'vI', phase:'o', code:'I', path:'vize/i', polys:['oI'], group:'Nové haly', name:'Nová hala I', where:'místo haly č. 4', tag:'Zateplená hala místo dnešní haly č. 4' },
+    { id:'vK', phase:'o', code:'K', path:'vize/k', polys:['oK'], group:'Nové haly', name:'Nová hala K', where:'místo haly č. 1', tag:'Zateplená hala místo dnešní haly č. 1' },
+
+    /* MODRÁ: stávající objekty */
+    { id:'sA', phase:'b', code:'A', path:'objekty/a', polys:['bA'], name:'Hala č. 3', where:'stávající objekt', tag:'Nový plášť, barvy a značení podle identity areálu' },
+    { id:'sB', phase:'b', code:'B', path:'objekty/b', polys:['bB'], name:'Sociální zázemí a HO č. 3', where:'stávající objekty', tag:'Sociální zázemí doplněné o kanceláře' },
+    { id:'sC', phase:'b', code:'C', path:'objekty/c', polys:['bC'], name:'Hala č. 2', where:'stávající objekt', tag:'Jednotný vzhled podle identity areálu' },
+    { id:'sD', phase:'b', code:'D', path:'objekty/d', polys:['bD'], name:'Sklad a garáž', where:'stávající objekty', tag:'Jednotný vzhled podle identity areálu' },
+    { id:'sE', phase:'b', code:'E', path:'objekty/e', polys:['bE'], name:'Hala č. 6', where:'stávající objekt', tag:'Jednotný vzhled podle identity areálu' },
+    { id:'sG', phase:'b', code:'G', path:'objekty/g', polys:['bG'], name:'HO č. 4', where:'stávající objekt', tag:'Jednotný vzhled podle identity areálu' }
+  ]
+};
