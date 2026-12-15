@@ -107,3 +107,10 @@
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') lb.hidden = true; });
 })();
+
+function INSP_ALL(){var I=window.AREAL.insp||{},o=[];['vE','vF','vJ'].forEach(function(k){(I[k]||[]).forEach(function(x){o.push(x)})});return o}
+function inspHTML(l){return l.map(function(x){return '<figure class="ins"><img src="'+SRC(x[0])+'" alt="'+x[1]+', '+x[2]+'" loading="lazy"><figcaption><b>'+x[1]+'</b><small>'+x[2]+'</small><span>'+x[3]+'</span></figcaption></figure>'}).join('')}
+function origHTML(){return [['/historie-03-2026/faze1.html','img/vize_brana.jpg','Fáze 1 · březen 2026','Řemeslný HUB','Kontejnerové dílny a sklady podél ulice'],
+ ['/historie-03-2026/faze2.html','img/vize_campus.jpg','Fáze 2 · březen 2026','Smart Campus','Zelené střechy, promenáda, makerspace, příklady ze zahraničí'],
+ ['/historie-03-2026/strategie.html','img/mapa_base.jpg','Strategie Prahy','Soulad s plány města','Strategický plán, Metropolitní plán, klimatický plán']].map(function(o){
+ return '<a class="oc" href="'+o[0]+'"><img src="'+SRC(o[1])+'" alt="" loading="lazy"><div><small>'+o[2]+'</small><b>'+o[3]+'</b><span>'+o[4]+'</span><i>Otevřít původní stránku →</i></div></a>'}).join('')}

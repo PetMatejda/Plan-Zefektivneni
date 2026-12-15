@@ -35,6 +35,7 @@
         <p id="note"></p>
       </aside>
     </div>
+    <div class="m-insp" id="mi" hidden><h2>Inspirace ze zahraničí</h2><div class="insp" id="minsp" data-zoom></div></div>
   </div>
   <section class="rail-s"><div class="wrap"><h2 id="railH">Další moduly</h2><div class="rail" id="rail"></div></div></section>
 </main>
@@ -65,6 +66,7 @@
     if(g.length){G.className='gal n'+Math.min(g.length,3);G.setAttribute('data-zoom','');G.innerHTML=g.slice(0,3).map(function(x){return '<figure><img src="'+SRC(x[0])+'" alt="'+x[1]+'"><figcaption>'+x[1]+'</figcaption></figure>'}).join('')}
     else{G.className='gal-empty';G.removeAttribute('data-zoom');G.textContent=m.code}
     document.getElementById('ba').innerHTML=(BA[m.id]||[]).map(function(b){return baHTML(b[0],b[1])}).join('<div style="height:14px"></div>');initBA(document.getElementById('ba'));
+    var IL=(window.AREAL.insp||{})[m.id];if(IL){document.getElementById('mi').hidden=false;document.getElementById('minsp').innerHTML=inspHTML(IL)}
     document.getElementById('links').innerHTML=(m.links||[]).map(function(l){return '<a href="'+l[0]+'"><span><small>Koncept z března 2026</small>'+l[1]+'</span></a>'}).join('');
     var f=m.phase==='g'?[['Odhad nákladů',m.cost+' mil. Kč'],['Hotovo',m.done]]:[['Kdy','po 2035'],['Skupina',m.phase==='b'?'Vstup a vzhled':WAVE[m.wave]]];
     document.getElementById('facts').innerHTML=f.map(function(x){return '<div><dt>'+x[0]+'</dt><dd>'+x[1]+'</dd></div>'}).join('');

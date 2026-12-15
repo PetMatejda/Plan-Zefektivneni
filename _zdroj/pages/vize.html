@@ -37,17 +37,16 @@
   </div>
   <section class="sec" style="background:#e4e8e6"><div class="wrap">
     <div class="sec-h"><p class="kick">Kde vize začala</p><h2>Původní koncept z března 2026</h2><p>Na jaře jsme městské části předložili první koncept ve třech fázích. Je v něm víc obrázků, příklady proměn průmyslových areálů ze zahraničí a vazba na strategii Prahy. Čísla v něm jsou z března a od té doby je upřesnil Plán zefektivnění.</p></div>
-    <div class="orig">
-      <a class="og" href="/historie-03-2026/faze1.html"><small>Fáze 1</small><b>Řemeslný HUB</b><span>Kontejnerové dílny a sklady podél ulice</span></a>
-      <a class="og" href="/historie-03-2026/faze2.html"><small>Fáze 2</small><b>Smart Campus</b><span>Zelené střechy, promenáda, makerspace a příklady ze zahraničí</span></a>
-      <a class="og" href="/historie-03-2026/strategie.html"><small>Strategie Prahy</small><b>Soulad s plány města</b><span>Strategický plán, Metropolitní plán, klimatický plán</span></a>
-      <a class="og" href="/historie-03-2026/index.html"><small>Celý archiv</small><b>Historie diskuze 03/2026</b><span>Všechny stránky a dokumenty z jara</span></a>
-    </div>
+    <div class="orig2" id="orig"></div>
+    <p style="margin-top:18px"><a href="/historie-03-2026/index.html">Celý archiv „Historie diskuze 03/2026“ →</a></p>
+    <h3 style="margin:44px 0 16px">Inspirace ze zahraničí</h3>
+    <div class="insp" id="insp" data-zoom></div>
   </div></section>
 </main>
 {{FT}}
 <script>
 (function(){
+  document.getElementById('orig').innerHTML=origHTML();document.getElementById('insp').innerHTML=inspHTML(INSP_ALL());
   var W=document.getElementById('waves'),h='';
   var card=function(m){return '<a class="card rv'+(m.img?'':' noimg')+'" href="'+HREF(m)+'"><div class="im">'+(m.img?'<img src="'+SRC(m.img)+'" alt="" loading="lazy">':'<span class="ph-ic">'+m.code+'</span>')+'<span class="code '+m.phase+'">'+m.code+'</span></div><div class="bd"><h3>'+m.name+'</h3><p>'+m.tag+'</p><div class="meta"><span>'+(m.phase==='b'?'stávající objekt':m.where)+'</span>'+(m.links?'<span style="background:#fff1e6">koncept z března ↗</span>':'')+'</div></div></a>'};
   var why={2:'Bez nich nejde nic dalšího. Týkají se celého areálu, proto nejsou na mapě.',3:'Sběrný dvůr tu už funguje, rozšiřuje se to, co je.',4:'Důstojný vstup, orientační bod a stávající haly v jednom vzhledu.',5:'Pokračování skladů u garáží podél celé ulice.',6:'Kvalitní zateplené haly místo dožilých plechových.'};

@@ -146,3 +146,25 @@ window.AREAL = {
     { id:'sG', wave:4, phase:'b', code:'G', path:'objekty/g', polys:['bG'], name:'Parkování u HO č. 4', where:'plocha po kontejnerech', tag:'Plocha pro parkování na místě dnešních buněk' }
   ]
 };
+
+/* Inspirace ze zahraničí z konceptu z března 2026. Fotky z veřejných zdrojů projektů, ilustrační. */
+window.AREAL.insp = {
+  vE: [
+    ['img/insp/seoul2.jpg','Common Ground','Soul, Jižní Korea','Kampus z asi 200 kontejnerů s obchody, kancelářemi a kavárnami'],
+    ['img/insp/brixton.jpg','Pop Brixton','Londýn, Velká Británie','Kreativní hub z kontejnerů pro malé firmy, dílny a gastro'],
+    ['img/insp/reffen.jpg','Reffen','Kodaň, Dánsko','Street food a dílny v kontejnerech na bývalé průmyslové ploše'],
+    ['img/insp/boxpark2.jpg','Boxpark','Londýn, Velká Británie','Patrový kontejnerový park se živým parterem a terasou'],
+    ['img/insp/boxpark_katar.jpg','Box Park','Dauhá, Katar','Barevný kontejnerový pás jako veřejný prostor'],
+    ['img/insp/lisabon.jpg','Tagus Linear Park','Lisabon, Portugalsko','Lineární park na průmyslovém nábřeží'],
+    ['img/insp/toronto.jpg','Kontejnerový trh','Toronto, Kanada','Sezónní trh, který oživí volnou plochu'],
+    ['img/insp/urbanrigger.jpg','Urban Rigger','Kodaň, Dánsko','Kontejnery s dvorem, zelení a společným zázemím']
+  ],
+  vF: [
+    ['img/insp/sklady.jpg','Kontejnerové sklady a garáže','příklad ze zahraničí','Řada malých skladů s vlastními vraty, jako budou nad garážemi'],
+    ['img/insp/koma.jpg','Modulární jednotky','příklad ze zahraničí','Patrové jednotky pro dílny a kanceláře se společným vstupem'],
+    ['img/insp/garaze.jpg','Kreativní kontejnery','Kelowna, Kanada','Barevné kontejnery jako obchody a dílny kolem náměstí']
+  ],
+  vJ: [
+    ['img/insp/battersea.jpg','Battersea Power Station','Londýn, Velká Británie','Průmyslové komíny jako noční orientační bod čtvrti']
+  ]
+};

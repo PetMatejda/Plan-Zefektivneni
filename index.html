@@ -37,8 +37,8 @@
 
 <section class="story" id="pribeh">
   <div class="steps">
-    <div class="step x" data-yr="Dnes" data-show=""><time>Dnes</time><h2>33 000 m², patnáct objektů, jedna brána</h2>
-      <p>Haly, dva domečky, garáže a volné plochy. Funguje tu sběrný dvůr a desítky menších firem. Za posledních třicet let se do areálu investovalo jen minimum a je to vidět na střechách, plochách i rozvodech.</p></div>
+    <div class="step x" data-yr="Dnes" data-show=""><time>Dnes</time><h2>Změť prostor z různých období</h2>
+      <p>Plechové haly, montované domečky, garáže, sklady a volné plochy vedle sebe, každá stavba z jiné doby a jiného účelu. Funguje tu sběrný dvůr a desítky menších firem. Nedostatek investic je vidět na každém kroku: na střechách, plochách, rozvodech i fasádách.</p></div>
     <div class="step g" data-yr="2027" data-show="0,A,B,C,E,F"><time>2027</time><h2>Opravy, sklady a jednotný vzhled</h2>
       <p>Opravené domečky, zateplená hala č. 5, malé sklady nad garážemi, nová vrátnice, příprava nabíjení a značení celého areálu.</p>
       <div class="mods" data-mods="0,A,B,C,E,F"></div></div>
@@ -53,10 +53,10 @@
       <p>Obci zůstanou opravené domečky, zateplená hala, nová hala č. 10, připravené místo pro sklady a přípojka pro nabíjení. Všechno je jejím majetkem od první cihly a z poloviny to zaplatil pachtýř.</p></div>
     <div class="step o" data-yr="po 2035" data-show="0,A,B,C,D,E,F,vA,vB"><time>Po 2035</time><h2>Sítě a služba městu</h2>
       <p>Nejdřív kanalizace, voda, energetika a nové plochy. Na ně navazuje dvakrát větší sběrný dvůr a reuse centrum, kam lidé odvezou použitelné věci a materiál místo do odpadu.</p>
-      <div class="mods" data-mods="vA,vB"></div></div>
+      <div class="mods" data-mods="v0,v1,v2,vA,vB"></div></div>
     <div class="step o" data-yr="po 2035" data-show="0,A,B,C,D,E,F,vA,vB,vC,vJ,sA,sB,sC,sD,sE,sG"><time>Vstup a vzhled</time><h2>Recepce, komín a jednotné haly</h2>
       <p>Důstojný vstup s recepcí, nasvícený komín s nápisem ZASTÁVKA jako orientační bod a stávající haly v jednotném vzhledu. Modře jsou objekty, které zůstávají a dostanou nový plášť a značení.</p>
-      <div class="mods" data-mods="vC,vJ,sB,sG"></div></div>
+      <div class="mods" data-mods="vC,vJ,sA,sB,sC,sD,sE,sG"></div></div>
     <div class="step o" data-yr="po 2035" data-show="0,A,B,C,D,E,F,vA,vB,vC,vJ,sA,sB,sC,sD,sE,sG,vE,vF"><time>Campus</time><h2>Smart Campus a Řemeslný HUB</h2>
       <p>Podél ulice malé jednotky od 50 m² se zázemím a zelení pro řemeslníky, e-shopy a dílny. Navazuje na sklady u garáží, které poptávku ověří už v době pachtu.</p>
       <div class="mods" data-mods="vE,vF"></div></div>
@@ -100,6 +100,15 @@
   </div>
 </section>
 
+<section class="mar" id="brezen">
+  <div class="wrap">
+    <div class="mar-h"><div><p class="kick">Odkud vize vychází</p><h2>Koncept z března 2026 a&nbsp;příklady ze zahraničí</h2></div><p>Na jaře jsme městské části ukázali první koncept: Řemeslný HUB, Smart Campus a vazbu na strategii Prahy. Inspiraci jsme hledali v areálech, které už podobnou proměnou prošly.</p></div>
+    <div class="orig2" id="orig"></div>
+    <h3 class="mar-s">Inspirace ze zahraničí <small>kliknutím zvětšíte</small></h3>
+  </div>
+  <div class="insp" id="insp" data-zoom></div>
+</section>
+
 <section class="end">
   <h2>Sedm modulů teď, zbytek jako katalog k diskuzi.</h2>
   <a class="btn" href="/plan">Plán do 2035</a><a class="btn gh" href="/mapa">Klikací mapa</a><a class="btn gh" href="/vize">Vize po 2035</a>
@@ -128,7 +137,7 @@
   document.getElementById('ml').innerHTML=MODS('g').map(function(m){return '<span class="m"><i>'+m.code+'</i><span><b>'+m.name+'</b><small>'+m.cost+' mil. Kč · hotovo '+m.done+'</small></span></span>'}).join('');
   var fg=document.getElementById('fg');new IntersectionObserver(function(e,o){if(e[0].isIntersecting){fg.style.strokeDashoffset=314.16*(1-19.3/20);o.disconnect()}}).observe(fg);
   var T=document.getElementById('track');
-  MODS(function(m){return m.phase==='o'&&m.img}).forEach(function(m){T.insertAdjacentHTML('beforeend','<a class="sl" href="'+HREF(m)+'"><img src="'+SRC(m.img)+'" alt="" loading="lazy"><b><span class="k">'+m.code+'</span>'+m.name+'</b><span>'+m.tag+'</span></a>')});
+  [['vC','img/vize_vjezd.jpg','Vjezd s recepcí','nová brána, recepce a značení'],['vE','img/vize_ulice.jpg','Smart Campus','vnitřní ulice s jednotkami a zelení'],['vE','img/vize_campus.jpg','Dílny a kavárna','malé jednotky 50–150 m²'],['vF','img/vize_brana.jpg','Řemeslný HUB','dílny a sklady u vjezdu']].forEach(function(v){var m=MOD(v[0]);T.insertAdjacentHTML('beforeend','<a class="sl" href="'+HREF(m)+'"><img src="'+SRC(v[1])+'" alt="" loading="lazy"><b><span class="k">'+m.code+'</span>'+v[2]+'</b><span>'+v[3]+'</span></a>')});
   var hz=document.querySelector('.hz');
   function hs(){if(innerWidth<=900)return;var r=hz.getBoundingClientRect(),max=T.scrollWidth-innerWidth+innerWidth*.06,p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));T.style.transform='translateX('+(-p*max)+'px)'}
   addEventListener('scroll',hs,{passive:true});hs();
@@ -136,7 +145,8 @@
     baHTML('img/garaze_dnes.jpg','img/garaze_navrh.jpg','Garáže s patrem skladových kontejnerů','wide').replace('</figure>','<figcaption>E · Dlouhý blok garáží</figcaption></figure>')+
     baHTML('img/garaze2_dnes.jpg','img/garaze2_navrh.jpg','Krátký blok garáží s kontejnery').replace('</figure>','<figcaption>E · Krátký blok garáží</figcaption></figure>')+
     baHTML('img/vratnice_dnes.jpg','img/vratnice_navrh.jpg','Vrátnice v barvách areálu').replace('</figure>','<figcaption>0 · E · Vrátnice u vjezdu</figcaption></figure>')+
-    baHTML('img/komin_den.jpg','img/komin_noc.jpg','Nasvícený komín v noci','wide').replace('>Dnes<','>Den<').replace('>Návrh<','>Noc<').replace('</figure>','<figcaption>J · Komín ve dne a v noci, po 2035</figcaption></figure>');
+    baHTML('img/komin_dnes.jpg','img/komin_noc.jpg','Komín dnes ve dne a v noci po změně','wide').replace('>Dnes<','>Dnes ve dne<').replace('>Návrh<','>Noc po změně<').replace('</figure>','<figcaption>J · Komín dnes a po roce 2035 s nasvíceným nápisem</figcaption></figure>');
+  document.getElementById('insp').innerHTML=inspHTML(INSP_ALL());document.getElementById('orig').innerHTML=origHTML();
   initBA();reveal();
 })();
 </script>

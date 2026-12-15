@@ -346,3 +346,30 @@ details p{padding:0 0 20px;color:var(--ink2)}
 
 .card.noimg .im{height:96px}.card.noimg .im .ph-ic{display:none}
 @media (max-width:640px){.hero h1 span{color:#ffb27a;-webkit-text-stroke:0}}
+
+/* březen 2026 + inspirace */
+.mar{background:var(--deep);color:#fff;padding:110px 0 90px}
+.mar-h{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:end;margin-bottom:38px}
+.mar-h h2{color:#fff}.mar-h p{color:#c9d2d6}.mar .kick{color:var(--brand)}
+.orig2{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.oc{position:relative;display:block;border-radius:18px;overflow:hidden;min-height:340px;color:#fff;text-decoration:none;background:#000}
+.oc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75;transition:transform .6s,opacity .3s}
+.oc:hover img{transform:scale(1.05);opacity:.9}
+.oc div{position:absolute;left:0;right:0;bottom:0;padding:22px;background:linear-gradient(transparent,rgba(10,15,18,.92) 45%)}
+.oc small{display:block;color:var(--brand);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:.72rem}
+.oc b{display:block;font-family:Montserrat,sans-serif;font-size:1.6rem;margin:4px 0}
+.oc span{display:block;color:#d6dde0;font-size:.95rem}
+.oc i{display:inline-block;margin-top:12px;font-style:normal;font-weight:700;font-size:.85rem;border-bottom:2px solid var(--brand)}
+.mar-s{color:#fff;margin:60px 0 18px;font-size:1.3rem}.mar-s small{color:#8b9aa1;font-weight:400;font-size:.85rem;margin-left:10px}
+.insp{display:flex;gap:16px;overflow-x:auto;padding:0 max(24px,calc((100vw - 1200px)/2)) 14px;scroll-snap-type:x mandatory}
+.ins{flex:0 0 300px;margin:0;scroll-snap-align:start;background:#1d272e;border-radius:14px;overflow:hidden}
+.ins img{width:100%;height:200px;object-fit:cover;display:block;cursor:zoom-in}
+.ins figcaption{padding:14px 16px 18px}.ins b{display:block;color:#fff}.ins small{display:block;color:var(--brand);font-size:.78rem;margin:2px 0 6px}
+.ins span{color:#b9c4c9;font-size:.88rem;line-height:1.45}
+.page .insp{padding:0 0 14px}.page .ins{background:#fff;border:1px solid #e1e5e3}.page .ins b{color:var(--slate)}.page .ins span{color:#56646b}
+.m-insp h2{font-size:1.3rem;margin:44px 0 16px}
+@media (max-width:900px){.mar-h,.orig2{grid-template-columns:1fr}.oc{min-height:260px}.ins{flex-basis:78vw}}
+.wrap .insp{padding:0 0 14px}
+.insp{scroll-padding-inline:max(24px,calc((100vw - 1200px)/2))}
+.wrap .insp,.page .insp{scroll-padding-inline:0}
+.mar-h h2{font-size:clamp(1.9rem,3.6vw,3rem);line-height:1.1}
