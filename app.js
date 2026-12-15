@@ -126,6 +126,8 @@
   const groups = {};
   M.filter(m => m.phase === 'o').forEach(m => (groups[m.group] = groups[m.group] || []).push(m));
   groups['Stávající objekty'] = M.filter(m => m.phase === 'b');
+  $('#vgal').innerHTML = M.filter(m => m.phase === 'o' && m.img).map(m => `
+    <button class="vg reveal" data-open="${m.id}"><img src="${m.img}" alt="" loading="lazy"><span><span class="k k-o">${m.code}</span>${esc(m.name)}</span></button>`).join('');
   $('#cat').innerHTML = Object.entries(groups).map(([g, list]) => `
     <div class="cat-g reveal"><h3>${esc(g)}</h3><ul>${list.map(m => `
       <li><button class="cat-it" data-open="${m.id}"><span class="k k-${m.phase}">${m.code}</span><span><b>${esc(m.name)}</b><span class="t">${esc(m.tag)}</span></span></button></li>`).join('')}
@@ -179,6 +181,19 @@
     const m = M.find(x => x.path === p); m ? open(m.id, false) : close(false);
   };
   addEventListener(PATH ? 'popstate' : 'hashchange', fromPath);
+
+  /* lightbox for plans and visualisations */
+  const lb = document.createElement('div'); lb.className = 'lb'; lb.hidden = true;
+  lb.innerHTML = '<button class="lb-x" aria-label="Zavřít">×</button><img alt=""><p></p>';
+  document.body.appendChild(lb);
+  const lbClose = () => { lb.classList.remove('in'); setTimeout(() => lb.hidden = true, 200); };
+  drIn.addEventListener('click', e => {
+    const im = e.target.closest('.dr-gal img'); if (!im) return;
+    $('img', lb).src = im.src; $('img', lb).alt = im.alt; $('p', lb).textContent = im.alt;
+    lb.hidden = false; requestAnimationFrame(() => lb.classList.add('in'));
+  });
+  lb.addEventListener('click', lbClose);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !lb.hidden) { e.stopImmediatePropagation(); lbClose(); } }, true);
 
   /* before / after */
   $$('[data-ba]').forEach(f => { const r = $('input', f); const set = () => f.style.setProperty('--p', r.value + '%'); r.addEventListener('input', set); set(); });

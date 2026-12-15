@@ -14,7 +14,7 @@ window.AREAL = {
         'Vjezdová tabule s mapou, označení 15 objektů, směrovky a parkování',
         'Odsouhlasí se jako první, protože určuje vzhled všech dalších modulů'
       ],
-      gallery:[['img/hero.jpg','Vjezd do areálu dnes večer'],['img/vratnice_navrh.jpg','Návrh vrátnice v barvách areálu']]
+      gallery:[['img/hero.jpg','Vjezd do areálu dnes večer, nová brána už stojí'],['img/vratnice_navrh.jpg','Návrh vrátnice v barvách areálu'],['img/id_znaceni.jpg','Směrové cedule a označení hal'],['img/id_paleta.jpg','Barvy a materiály podle manuálu: antracit, tmavě šedá, zelená a rezavá corten'],['img/id_noc.jpg','Noční varianta vjezdu, ilustrační vizualizace']]
     },
     { id:'A', phase:'g', code:'A', path:'plan/a', polys:['gA'],
       name:'HO č. 1, žlutý domeček', where:'kanceláře v přízemí',
@@ -77,7 +77,7 @@ window.AREAL = {
         'U vjezdu nová vrátnice v barvách areálu',
         'Obci zůstane připravené místo, konstrukce a vrátnice'
       ],
-      gallery:[['img/e_garaze.jpg','Fotomontáž do dnešní fotky'],['img/e_konstrukce.jpg','Koncepční schéma konstrukce, ne projekt'],['img/vjezd.jpg','Vrátnice, brána a kontejnery nad garážemi']]
+      gallery:[['img/e_kolaz.jpg','Vrátnice a kontejnery u garáží: dnes a návrh'],['img/e_promena.jpg','Proměna krátkého a dlouhého bloku garáží a přízemní řada za nimi'],['img/e_prezentace.jpg','Řez, půdorysy, pohledy a barvy kontejnerů u garáží'],['img/e_garaze.jpg','Fotomontáž do dnešní fotky'],['img/e_konstrukce.jpg','Koncepční schéma konstrukce, ne projekt'],['img/vjezd.jpg','Vrátnice, brána a kontejnery nad garážemi']]
     },
     { id:'F', phase:'g', code:'F', path:'plan/f', polys:['gF'],
       name:'Příprava nabíjení', where:'u trafostanice',
@@ -93,16 +93,41 @@ window.AREAL = {
     },
 
     /* ORANŽOVÁ: dlouhodobá vize po roce 2035, katalog k diskuzi */
-    { id:'v0', phase:'o', code:'0', path:'vize/0', polys:[], group:'Základ: sítě a plochy', name:'Kanalizace a voda', where:'celý areál', tag:'Bez kanalizace nejde nabídnout nic se zázemím, proto jde první' },
-    { id:'v1', phase:'o', code:'1', path:'vize/1', polys:[], group:'Základ: sítě a plochy', name:'Energetika', where:'celý areál', tag:'Kapacita pro haly, nabíjení a střešní fotovoltaiku' },
-    { id:'v2', phase:'o', code:'2', path:'vize/2', polys:[], group:'Základ: sítě a plochy', name:'Zpevněné plochy', where:'celý areál', tag:'Komunikace a plochy až po uložení sítí' },
-    { id:'vA', phase:'o', code:'A', path:'vize/a', polys:['oA'], group:'Služba městu', name:'Sběrný dvůr', where:'podél kolejí', tag:'Větší sběrný dvůr, asi 2 459 m² místo dnešních 1 261 m²' },
-    { id:'vB', phase:'o', code:'B', path:'vize/b', polys:['oB'], group:'Služba městu', name:'Reuse centrum', where:'vedle sběrného dvora', tag:'Věci k dalšímu použití místo do odpadu, asi 1 087 m²' },
-    { id:'vC', phase:'o', code:'C', path:'vize/c', polys:['oC'], group:'Zázemí a vzhled', name:'Recepce u vjezdu', where:'u brány', tag:'Jedno místo, kde návštěva zjistí, kam jet' },
-    { id:'vE', phase:'o', code:'E', path:'vize/e', polys:['oE'], group:'Campus a HUB', name:'Campus', where:'podél ulice Za Zastávkou', tag:'Malé jednotky 50–150 m² pro řemesla a firmy, navazuje na kontejnery u garáží', img:'img/vize_campus.jpg' },
-    { id:'vF', phase:'o', code:'F', path:'vize/f', polys:['oF'], group:'Campus a HUB', name:'Řemeslný HUB', where:'mezi ulicí a kolejemi', tag:'Dílny a sklady s vlastním vjezdem a zázemím', img:'img/vize_brana.jpg' },
-    { id:'vG', phase:'o', code:'G', path:'vize/g', polys:['oG'], group:'Nové haly', name:'Nová hala G', where:'zadní část areálu', tag:'Zateplená hala pro více využití' },
-    { id:'vH', phase:'o', code:'H', path:'vize/h', polys:['oH'], group:'Nové haly', name:'Nová hala s patrem H', where:'místo hlavní budovy', tag:'Hala s kancelářemi v patře uprostřed areálu' },
+    { id:'v0', phase:'o', code:'0', path:'vize/0', polys:[], group:'Základ: sítě a plochy', name:'Kanalizace a voda', where:'celý areál',
+      tag:'Bez kanalizace nejde nabídnout nic se zázemím, proto jde první',
+      points:['Areálová kanalizace a rozvod vody, které dnes chybí','Teprve s ní se otevře sociální zázemí, malé jednotky, reuse centrum i větší sběrný dvůr','V době pachtu se nezaplatí a stavba by na měsíce omezila provoz, proto je prvním krokem další etapy','Do té doby kamerový průzkum ukáže stav a trasy dnešní kanalizace'] },
+    { id:'v1', phase:'o', code:'1', path:'vize/1', polys:[], group:'Základ: sítě a plochy', name:'Energetika', where:'celý areál',
+      tag:'Silný přívod pro haly, nabíjení a fotovoltaiku',
+      points:['Silnější přívod proudu a místo pro technologie','Nabíjení nákladních i osobních aut navazuje na přípravu z doby pachtu','Střechy jako nosiče fotovoltaiky a energetické úložiště'] },
+    { id:'v2', phase:'o', code:'2', path:'vize/2', polys:[], group:'Základ: sítě a plochy', name:'Zpevněné plochy', where:'celý areál',
+      tag:'Komunikace a plochy až po uložení sítí',
+      points:['Nové povrchy, odvodnění a osvětlení','Až po kanalizaci a kabelových trasách, aby se nově položené plochy znovu nerozkopávaly'] },
+    { id:'vA', phase:'o', code:'A', path:'vize/a', polys:['oA'], group:'Služba městu', name:'Větší sběrný dvůr', where:'pás podél dráhy',
+      tag:'Sběrný dvůr asi 2 459 m² místo dnešních 1 261 m²',
+      points:['Sběrný dvůr v areálu už funguje, tady se jen rozšiřuje','Přesun jinam by znamenal nové územní řízení','Nový sjezd z ulice, oplocení a připojení na vodu, kanalizaci a elektřinu'],
+      img:'img/vize_sberny_dvur.jpg', gallery:[['img/vize_sberny_dvur.jpg','Koncept rozšířeného sběrného dvora, 2 459 m²']] },
+    { id:'vB', phase:'o', code:'B', path:'vize/b', polys:['oB'], group:'Služba městu', name:'Reuse centrum', where:'vedle sběrného dvora',
+      tag:'Věci k dalšímu použití místo do odpadu, asi 1 087 m²',
+      points:['Navazuje přímo na sběrný dvůr','Hala asi 264 m² s regály a modulární buňky se zázemím','Kóje pro sypké materiály a stavebniny'],
+      img:'img/vize_reuse.jpg', gallery:[['img/vize_reuse.jpg','Koncept reuse centra, 1 087 m² včetně haly 264 m²']] },
+    { id:'vC', phase:'o', code:'C', path:'vize/c', polys:['oC'], group:'Zázemí a vzhled', name:'Recepce u vjezdu', where:'u brány',
+      tag:'Důstojný vstup, kde návštěva zjistí, kam jet',
+      points:['Navazuje na novou vrátnici z doby pachtu','Přidá napojení na kanalizaci a zázemí','Jednotné značení a mapa areálu u vjezdu'],
+      img:'img/vize_vjezd.jpg', gallery:[['img/vize_vjezd.jpg','Vjezd s recepcí a značením, ilustrační vizualizace']] },
+    { id:'vE', phase:'o', code:'E', path:'vize/e', polys:['oE'], group:'Campus a HUB', name:'Smart Campus', where:'pás podél ulice Za Zastávkou',
+      tag:'Malé jednotky 50–150 m² se zázemím a zelení',
+      points:['Kontejnerový koncept od garáží pokračuje podél ulice','Kreativní kampus se zázemím a veřejně přístupnou zelení','Fotovoltaika a energetické úložiště'],
+      img:'img/vize_ulice.jpg', gallery:[['img/vize_ulice.jpg','Vnitřní ulice kampusu, ilustrační vizualizace'],['img/vize_campus.jpg','Jednotky, dílny a kavárna, ilustrační vizualizace']] },
+    { id:'vF', phase:'o', code:'F', path:'vize/f', polys:['oF'], group:'Campus a HUB', name:'Řemeslný HUB', where:'mezi ulicí a dráhou',
+      tag:'Dílny a sklady pro živnostníky, kteří dnes nemají kam',
+      points:['Kontejnerový park podél ulice se zpevněnými plochami a zelení','Obsluhuje pražské živnostníky a řemeslníky','Potřebuje kanalizaci, proto až po ní'],
+      img:'img/vize_brana.jpg', gallery:[['img/vize_brana.jpg','Řemeslný HUB u vjezdu, ilustrační vizualizace']] },
+    { id:'vG', phase:'o', code:'G', path:'vize/g', polys:['oG'], group:'Nové haly', name:'Víceúčelová hala', where:'zadní část areálu',
+      tag:'Vysoká zateplená hala pro sklad i natáčení',
+      points:['Navazuje na další víceúčelové haly z vize','Výška a rozpětí pro sklad i filmovou produkci'] },
+    { id:'vH', phase:'o', code:'H', path:'vize/h', polys:['oH'], group:'Nové haly', name:'Nová hala s patrem', where:'místo hlavní budovy',
+      tag:'Hala s patrem místo dnešní hlavní budovy, asi 1 954 m² k pronájmu',
+      points:['Hala asi 1 289 m² a 2. NP asi 665 m²','Varianta, kterou potvrdí nebo vyvrátí ekonomické posouzení'] },
     { id:'vI', phase:'o', code:'I', path:'vize/i', polys:['oI'], group:'Nové haly', name:'Nová hala I', where:'místo haly č. 4', tag:'Zateplená hala místo dnešní haly č. 4' },
     { id:'vK', phase:'o', code:'K', path:'vize/k', polys:['oK'], group:'Nové haly', name:'Nová hala K', where:'místo haly č. 1', tag:'Zateplená hala místo dnešní haly č. 1' },
 
@@ -112,6 +137,6 @@ window.AREAL = {
     { id:'sC', phase:'b', code:'C', path:'objekty/c', polys:['bC'], name:'Hala č. 2', where:'stávající objekt', tag:'Jednotný vzhled podle identity areálu' },
     { id:'sD', phase:'b', code:'D', path:'objekty/d', polys:['bD'], name:'Sklad a garáž', where:'stávající objekty', tag:'Jednotný vzhled podle identity areálu' },
     { id:'sE', phase:'b', code:'E', path:'objekty/e', polys:['bE'], name:'Hala č. 6', where:'stávající objekt', tag:'Jednotný vzhled podle identity areálu' },
-    { id:'sG', phase:'b', code:'G', path:'objekty/g', polys:['bG'], name:'HO č. 4', where:'stávající objekt', tag:'Jednotný vzhled podle identity areálu' }
+    { id:'sG', phase:'b', code:'G', path:'objekty/g', polys:['bG'], name:'Parkování u HO č. 4', where:'plocha po kontejnerech', tag:'Plocha pro parkování na místě dnešních buněk' }
   ]
 };
