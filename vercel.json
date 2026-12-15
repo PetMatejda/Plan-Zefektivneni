@@ -3,15 +3,15 @@
   "rewrites": [
     {
       "source": "/plan/:id",
-      "destination": "/index.html"
+      "destination": "/"
     },
     {
       "source": "/vize/:id",
-      "destination": "/index.html"
+      "destination": "/"
     },
     {
       "source": "/objekty/:id",
-      "destination": "/index.html"
+      "destination": "/"
     }
   ],
   "headers": [
