@@ -390,3 +390,18 @@ details p{padding:0 0 20px;color:var(--ink2)}
 .brz .oc{min-height:120px}.brz .oc i{display:none}.brz .oc div{background:linear-gradient(transparent,rgba(10,15,18,.95) 30%)}
 .r5{grid-row:span 5}
 @media (max-width:640px){.brz{grid-template-columns:repeat(3,1fr);gap:6px}.brz .oc{min-height:110px}.brz .oc div{padding:8px}.brz .oc b{font-size:.82rem}.brz .oc small{font-size:.55rem}}
+/* přínos pro obec */
+.prin{background:var(--slate);color:#fff;padding:90px 0}
+.prin-h{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:end;margin-bottom:34px}
+.prin-h h2{color:#fff;font:800 clamp(30px,3.6vw,46px)/1.08 var(--fh)}.prin-h p{color:#c9d2d6}.prin .kick{color:var(--brand)}
+.prin-f{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:26px}
+.prin-f div{background:rgba(255,255,255,.07);border-radius:20px;padding:22px 24px;border-top:3px solid var(--brand)}
+.prin-f b{display:block;font:900 clamp(28px,3vw,40px)/1.05 var(--fh);color:#fff;margin-bottom:8px}.prin-f span{color:#c9d2d6;font-size:15px}
+.prin-t{overflow-x:auto}.prin-t table{width:100%;border-collapse:collapse;font-size:15px;min-width:620px}
+.prin-t th{text-align:left;color:#97a6af;font-weight:700;font-size:13px;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.18)}
+.prin-t td{padding:11px 12px;border-bottom:1px solid rgba(255,255,255,.08);color:#e5eaec}
+.prin-t .n{text-align:right;white-space:nowrap}.prin-t tr.sum td{font-weight:800;color:#fff;border-bottom:0}
+.prin-t td i{font-style:normal;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;background:var(--g);color:#fff;font:800 13px var(--fh);margin-right:10px}
+.prin-n{color:#97a6af;font-size:13.5px;margin-top:16px;max-width:60em}
+.step a.lnk{color:#ffb27a;font-weight:700;white-space:nowrap}
+@media (max-width:900px){.prin-h,.prin-f{grid-template-columns:1fr}}
