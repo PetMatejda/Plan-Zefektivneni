@@ -1,0 +1,13 @@
+{
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/modul/:id", "destination": "/modul" }
+  ],
+  "headers": [
+    { "source": "/img/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] },
+    { "source": "/historie-03-2026/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }
+  ],
+  "redirects": [
+    { "source": "/historie-03-2026", "destination": "/historie-03-2026/index.html", "permanent": false }
+  ]
+}

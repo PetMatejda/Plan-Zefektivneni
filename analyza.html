@@ -1,843 +1,146 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="cs">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Finanční analýza & Podklady · Areál Za Zastávkou</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-:root {
-  --ink: #1c1a16; --ink-soft: #4a4540;
-  --linen: #f4efe6; --linen-dark: #e8e0d2;
-  --amber: #c8860a; --amber-light: #f0b845; --amber-pale: #fdf3de;
-  --concrete: #8a8278; --concrete-light: #c4bdb4;
-  --film: #2c3e50; --film-pale: #e8ecf0;
-  --green: #3d6b4f; --green-pale: #e8f2ec;
-  --corten: #b5611a; --corten-pale: #fdf0e8;
-}
-html { scroll-behavior: smooth; }
-body { font-family: 'DM Sans', sans-serif; background: var(--linen); color: var(--ink); }
-
-.nav { position: sticky; top: 0; z-index: 100; background: var(--ink); border-bottom: 2px solid var(--amber); display: flex; align-items: center; justify-content: space-between; padding: 0 40px; height: 54px; }
-.nav-brand { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.2em; color: var(--amber-light); text-decoration: none; }
-.nav-links { display: flex; gap: 4px; }
-.nav-link { font-size: 11.5px; font-weight: 500; color: rgba(255,255,255,0.65); text-decoration: none; padding: 6px 14px; transition: all 0.2s; }
-.nav-link:hover, .nav-link.active { color: white; background: rgba(255,255,255,0.08); }
-.nav-link.active { color: var(--amber-light); }
-
-/* PAGE HERO */
-.page-hero { background: var(--ink); padding: 64px 64px 56px; position: relative; overflow: hidden; }
-.page-hero::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(45deg, transparent, transparent 8px, rgba(255,255,255,0.02) 8px, rgba(255,255,255,0.02) 9px); }
-.ph-inner { position: relative; z-index: 1; max-width: 1300px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: end; }
-.ph-eyebrow { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.2em; color: var(--amber-light); margin-bottom: 14px; }
-.ph-title { font-family: 'DM Sans', sans-serif; font-size: 52px; font-weight: 300; color: white; line-height: 1.05; letter-spacing: -0.02em; }
-.ph-title em { font-style: italic; color: var(--amber-light); }
-.ph-desc { font-size: 14px; color: rgba(255,255,255,0.65); line-height: 1.8; }
-.ph-links { display: flex; flex-direction: column; gap: 3px; }
-.ph-link { display: block; padding: 16px 20px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); text-decoration: none; transition: all 0.2s; }
-.ph-link:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2); }
-.phl-num { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.15em; color: var(--amber-light); margin-bottom: 4px; }
-.phl-title { font-size: 13.5px; font-weight: 600; color: white; }
-
-/* MAIN */
-.main { max-width: 1300px; margin: 0 auto; padding: 72px 64px; }
-.section { margin-bottom: 80px; }
-.section-label { font-family: 'DM Mono', monospace; font-size: 9.5px; letter-spacing: 0.2em; color: var(--concrete); margin-bottom: 6px; }
-.section-title { font-family: 'DM Sans', sans-serif; font-size: 32px; font-weight: 400; margin-bottom: 8px; }
-.section-title em { font-style: italic; color: var(--amber); }
-.section-desc { font-size: 13.5px; color: var(--ink-soft); line-height: 1.7; margin-bottom: 28px; }
-
-/* COMPARISON TABLE */
-.comp-table { width: 100%; border-collapse: collapse; }
-.comp-table th { padding: 12px 16px; font-size: 11.5px; font-weight: 600; text-align: left; }
-.comp-table th.h-base { background: var(--ink); color: white; }
-.comp-table th.h-f1 { background: var(--green); color: white; }
-.comp-table th.h-f2 { background: var(--amber); color: white; }
-.comp-table th.h-f3 { background: var(--film); color: white; }
-.comp-table td { padding: 10px 16px; border-bottom: 1px solid var(--linen-dark); font-size: 12.5px; color: var(--ink-soft); vertical-align: top; }
-.comp-table tr:last-child td { border-bottom: none; }
-.comp-table tr:nth-child(even) td { background: rgba(0,0,0,0.018); }
-.comp-table td.row-label { font-weight: 600; color: var(--ink); font-size: 13px; }
-.comp-table td.f1-val { background: rgba(61,107,79,0.05); }
-.comp-table td.f2-val { background: rgba(200,134,10,0.05); }
-.comp-table td.f3-val { background: rgba(44,62,80,0.05); }
-.val-main { font-family: 'DM Mono', monospace; font-size: 12px; font-weight: 600; color: var(--ink); }
-.val-f1 { color: var(--green); }
-.val-f2 { color: var(--amber); }
-.val-f3 { color: var(--film); }
-.val-sub { font-size: 10.5px; color: var(--concrete); margin-top: 2px; }
-
-/* REPAIRS */
-.repairs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-.repair-group {}
-.rg-title { font-family: 'DM Mono', monospace; font-size: 9.5px; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid; }
-.rg-title.always { color: var(--green); border-color: var(--green); }
-.rg-title.skip { color: var(--corten); border-color: var(--corten); }
-.rg-subtitle { font-family: 'DM Mono', monospace; font-size: 8px; letter-spacing: 0.12em; text-transform: uppercase; margin: 14px 0 8px; color: var(--concrete); border-top: 1px solid var(--linen-dark); padding-top: 10px; }
-.rg-title.none { color: var(--film); border-color: var(--film); }
-.r-icon-skip { background: var(--film-pale); border: 1.5px solid var(--film); color: var(--film); }
-.repair-item { display: flex; gap: 10px; margin-bottom: 10px; align-items: flex-start; }
-.r-icon { width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; flex-shrink: 0; margin-top: 1px; }
-.r-icon-yes { background: var(--green-pale); border: 1.5px solid var(--green); color: var(--green); }
-.r-icon-no { background: var(--corten-pale); border: 1.5px solid var(--corten); color: var(--corten); }
-.r-content {}
-.r-name { font-weight: 600; font-size: 13px; color: var(--ink); margin-bottom: 2px; }
-.r-desc { font-size: 11.5px; color: var(--ink-soft); line-height: 1.5; }
-.r-cost { font-family: 'DM Mono', monospace; font-size: 10.5px; color: var(--concrete); margin-top: 3px; }
-
-/* REPAIRS SAVINGS */
-.savings-banner { background: var(--green); padding: 24px 28px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; margin-top: 20px; }
-.sb-item { text-align: center; }
-.sb-val { font-family: 'DM Sans', sans-serif; font-size: 34px; font-weight: 600; color: white; line-height: 1; }
-.sb-label { font-size: 10.5px; color: rgba(255,255,255,0.7); margin-top: 5px; }
-
-/* FUNDING TABLE */
-.funding-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
-.fund-card { padding: 24px 22px; background: white; border: 1px solid var(--linen-dark); }
-.fc-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
-.fc-name { font-weight: 700; font-size: 14px; margin-bottom: 3px; }
-.fc-program { font-family: 'DM Mono', monospace; font-size: 9.5px; color: var(--concrete); letter-spacing: 0.08em; }
-.fc-badge { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.1em; padding: 3px 8px; border-radius: 1px; white-space: nowrap; }
-.fc-badge-green { background: var(--green-pale); color: var(--green); border: 1px solid var(--green); }
-.fc-badge-amber { background: var(--amber-pale); color: var(--amber); border: 1px solid var(--amber); }
-.fc-badge-film { background: var(--film-pale); color: var(--film); border: 1px solid var(--film); }
-.fc-amount { font-family: 'DM Sans', sans-serif; font-size: 24px; font-weight: 600; color: var(--amber); margin-bottom: 8px; }
-.fc-desc { font-size: 12px; color: var(--ink-soft); line-height: 1.55; }
-.fc-phases { display: flex; gap: 4px; margin-top: 10px; }
-.fc-phase-dot { font-family: 'DM Mono', monospace; font-size: 9px; padding: 2px 7px; border-radius: 1px; }
-.fcp-1 { background: var(--green-pale); color: var(--green); }
-.fcp-2 { background: var(--amber-pale); color: var(--amber); }
-.fcp-3 { background: var(--film-pale); color: var(--film); }
-
-/* TIMELINE */
-.timeline-full { position: relative; padding-left: 48px; }
-.tl-year-marker { position: absolute; left: 0; font-family: 'DM Mono', monospace; font-size: 10px; color: var(--concrete); letter-spacing: 0.1em; }
-.tl-event { position: relative; padding: 20px 24px; background: white; border: 1px solid var(--linen-dark); margin-bottom: 3px; border-left: 3px solid; }
-.tl-event.ev-prep { border-left-color: var(--concrete); }
-.tl-event.ev-f1 { border-left-color: var(--green); }
-.tl-event.ev-f2 { border-left-color: var(--amber); }
-.tl-event.ev-f3 { border-left-color: var(--film); }
-.tl-event-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-.tl-event-period { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.12em; color: var(--concrete); }
-.tl-event-tag { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.1em; padding: 3px 8px; }
-.tag-prep { background: rgba(138,130,120,0.12); color: var(--concrete); }
-.tag-f1 { background: var(--green-pale); color: var(--green); }
-.tag-f2 { background: var(--amber-pale); color: var(--amber); }
-.tag-f3 { background: var(--film-pale); color: var(--film); }
-.tl-event-title { font-weight: 600; font-size: 14px; margin-bottom: 4px; }
-.tl-event-desc { font-size: 12.5px; color: var(--ink-soft); line-height: 1.6; }
-
-/* DECISION MATRIX */
-.decision-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3px; }
-.decision-card { padding: 28px 24px; }
-.dc-f1 { background: var(--green-pale); border: 2px solid var(--green); }
-.dc-f2 { background: var(--amber-pale); border: 2px solid var(--amber); }
-.dc-f3 { background: var(--film-pale); border: 2px solid var(--film); }
-.dc-header { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.2em; margin-bottom: 10px; }
-.dc-f1 .dc-header { color: var(--green); }
-.dc-f2 .dc-header { color: var(--amber); }
-.dc-f3 .dc-header { color: var(--film); }
-.dc-title { font-family: 'DM Sans', sans-serif; font-size: 22px; font-weight: 600; margin-bottom: 16px; }
-.dc-items { display: flex; flex-direction: column; gap: 8px; }
-.dc-item { font-size: 12.5px; color: var(--ink-soft); display: flex; gap: 8px; }
-.dc-check { flex-shrink: 0; font-size: 14px; }
-.dc-condition { margin-top: 16px; padding-top: 14px; border-top: 1px solid; font-family: 'DM Mono', monospace; font-size: 9.5px; letter-spacing: 0.1em; }
-.dc-f1 .dc-condition { border-color: var(--green); color: var(--green); }
-.dc-f2 .dc-condition { border-color: var(--amber); color: var(--amber); }
-.dc-f3 .dc-condition { border-color: var(--film); color: var(--film); }
-
-/* CONCLUSION */
-.conclusion { background: var(--ink); padding: 56px 64px; position: relative; overflow: hidden; }
-.conclusion::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(45deg, transparent, transparent 8px, rgba(255,255,255,0.015) 8px, rgba(255,255,255,0.015) 9px); }
-.conc-inner { position: relative; z-index: 1; max-width: 900px; }
-.conc-eyebrow { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.2em; color: var(--amber-light); margin-bottom: 16px; }
-.conc-title { font-family: 'DM Sans', sans-serif; font-size: 40px; font-weight: 300; color: white; line-height: 1.1; margin-bottom: 24px; }
-.conc-title em { font-style: italic; color: var(--amber-light); }
-.conc-text { font-size: 14px; color: rgba(255,255,255,0.7); line-height: 1.8; margin-bottom: 16px; }
-.conc-btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 32px; }
-.btn { display: inline-block; text-decoration: none; padding: 13px 28px; font-size: 13px; font-weight: 600; transition: all 0.2s; }
-.btn-amber { background: var(--amber); color: white; }
-.btn-amber:hover { background: var(--amber-light); color: var(--ink); }
-.btn-green { background: var(--green); color: white; }
-.btn-green:hover { background: #4d8a63; }
-.btn-film { background: var(--film); color: white; }
-.btn-film:hover { background: #3d5a73; }
-.btn-outline { background: transparent; color: rgba(255,255,255,0.7); border: 1.5px solid rgba(255,255,255,0.25); }
-.btn-outline:hover { border-color: white; color: white; }
-
-/* PHASE NAV */
-.phase-nav { background: var(--ink); padding: 32px 64px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255,255,255,0.08); }
-.phase-nav-back { display: flex; align-items: center; gap: 10px; text-decoration: none; color: rgba(255,255,255,0.6); font-size: 12px; transition: color 0.2s; }
-.phase-nav-back:hover { color: white; }
-.footer-copy { font-size: 10.5px; color: rgba(255,255,255,0.25); }
-
-.nav-toggle { display: none; }
-.nav-hamburger { display: none; }
-
-/* ===========================================
-   RESPONSIVE — mobile & tablet
-   900px = tablet  |  640px = mobile
-=========================================== */
-
-@media (max-width: 900px) {
-  /* ── HAMBURGER MENU ── */
-  .nav { padding: 0 16px; height: auto; }
-  .nav-brand { flex: 1; font-size: 9px; letter-spacing: 0.12em; padding: 14px 0; }
-  .nav-hamburger {
-    display: flex; flex-direction: column; justify-content: center; gap: 5px;
-    padding: 14px 4px; cursor: pointer; flex-shrink: 0;
-  }
-  .nav-hamburger span {
-    display: block; width: 22px; height: 2px;
-    background: rgba(255,255,255,0.75);
-    transition: transform 0.25s, opacity 0.25s;
-    transform-origin: center;
-  }
-  .nav-toggle:checked ~ .nav-hamburger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-  .nav-toggle:checked ~ .nav-hamburger span:nth-child(2) { opacity: 0; transform: scaleX(0); }
-  .nav-toggle:checked ~ .nav-hamburger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-  .nav-links {
-    display: none; width: 100%; flex-direction: column;
-    border-top: 1px solid rgba(255,255,255,0.08);
-    padding: 6px 0 10px;
-  }
-  .nav-toggle:checked ~ .nav-links { display: flex; }
-  .nav-link { font-size: 13px; padding: 10px 20px; white-space: normal; width: 100%; border-bottom: 1px solid rgba(255,255,255,0.05); }
-
-  /* Common layouts */
-  .main { padding: 40px 24px; }
-  .two-col { grid-template-columns: 1fr !important; gap: 24px !important; }
-  .three-col { grid-template-columns: 1fr 1fr !important; gap: 12px !important; }
-  .section-title { font-size: 26px !important; }
-  .section-desc { font-size: 13px; }
-}
-
-@media (max-width: 640px) {
-  .main { padding: 28px 16px; }
-  .three-col { grid-template-columns: 1fr !important; }
-  .section-title { font-size: 22px !important; }
-}
-
-@media (max-width: 900px) {
-  .page-hero { padding: 40px 24px 36px; }
-  .ph-inner { grid-template-columns: 1fr; gap: 24px; }
-  .ph-title { font-size: 34px !important; }
-  .content-layout { grid-template-columns: 1fr !important; }
-  .side-nav { display: none; }
-  .repairs-grid { grid-template-columns: 1fr; }
-  .savings-banner { grid-template-columns: 1fr; }
-  .funding-grid { grid-template-columns: 1fr; }
-  .decision-grid { grid-template-columns: 1fr !important; }
-  .comp-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  .fin-table { display: block; overflow-x: auto; }
-  .conclusion { padding: 40px 24px; }
-}
-@media (max-width: 640px) {
-  .ph-title { font-size: 26px !important; }
-  .page-hero { padding: 28px 16px; }
-}
-
-</style>
-  <script defer src="/_vercel/insights/script.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#131b21">
+<meta property="og:image" content="/img/og.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Mulish:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/styles.css">
+<script defer src="/_vercel/insights/script.js"></script>
+<title>Proč a pro koho · Areál Zastávka</title>
+<meta name="description" content="Silné a slabé stránky areálu Zastávka, pro koho se mění, s kým soutěží a jak zapadá do strategie Prahy.">
+<meta property="og:title" content="Areál Zastávka: proč a pro koho">
 </head>
 <body>
-
-<nav class="nav">
-  <input type="checkbox" id="nav-toggle" class="nav-toggle">
-  <a class="nav-brand" href="index.html">AREÁL ZA ZASTÁVKOU · VIZE AREÁLU</a>
-  <label for="nav-toggle" class="nav-hamburger" aria-label="Menu"><span></span><span></span><span></span></label>
-  <div class="nav-links">
-    <a class="nav-link" href="index.html">Přehled</a>
-    <a class="nav-link" href="strategie.html">Strategie města</a>
-    <a class="nav-link" href="faze1.html">Fáze 1 – HUB</a>
-    <a class="nav-link" href="faze2.html">Fáze 2 – Kampus</a>
-    <a class="nav-link" href="faze3.html">Fáze 3 – Film</a>
-    <a class="nav-link active" href="analyza.html">Analýza &amp; Finance</a>
-    <a class="nav-link" href="realita.html">Reality Check</a>
-    <a class="nav-link" href="identita.html">Identita</a>
-    <a class="nav-link" href="dokumenty.html">Dokumenty</a>
+<header class="hd" id="hd">
+  <a class="hd-logo" href="/" aria-label="Areál Zastávka, úvod"><img src="/img/logo_white.png" alt="Areál Zastávka"></a>
+  <button class="hd-menu" aria-label="Menu"><span></span></button>
+  <nav aria-label="Hlavní navigace">
+    <a href="/">Příběh</a><a href="/mapa">Mapa</a><a href="/plan">Plán do 2035</a><a href="/vize">Vize po 2035</a><a href="/analyza">Proč a pro koho</a>
+  </nav>
+</header>
+<main class="page">
+  <div class="wrap">
+    <div class="ph"><div><p class="kick">Analýza</p><h1>Proč a pro koho se areál mění</h1></div>
+      <p>Areál jsme v březnu 2025 přebírali jako brownfield s desítkami let odložené údržby. Než jsme začali kreslit moduly, odpověděli jsme si na tři otázky: co areál má, komu ho pronajmout a proti komu stojí.</p></div>
+    <div class="facts rv"><div><b>3/2025</b><span>převzetí areálu</span></div><div><b>30 let</b><span>téměř bez investic</span></div><div><b>1. 3. 2035</b><span>konec pachtu</span></div><div><b>4,1 %</b><span>neobsazenost malých jednotek do 1 000 m² v Praze, březen 2026</span></div></div>
   </div>
-</nav>
 
-<!-- PAGE HERO -->
-<div class="page-hero">
-  <div class="ph-inner">
-    <div>
-      <div class="ph-eyebrow">ANALYTICKÝ PODKLAD · BALLOON · LIGHT · Praha · BŘEZEN 2026</div>
-      <h1 class="ph-title">Finanční analýza<br>&amp; <em>podklady</em><br>pro zastupitele</h1>
+  <section class="sec" id="swot"><div class="wrap">
+    <div class="sec-h rv"><p class="kick">SWOT</p><h2>Čím areál je a čím není</h2><p>Silné a slabé stránky jsou naše a dají se ovlivnit. Příležitosti a hrozby jsou venku a dají se jen využít, nebo přečkat.</p></div>
+    <div class="swot">
+      <div class="sw s rv"><h3><i>S</i>Silné stránky</h3><ul>
+        <li><b>33 000 m² v jednom oploceném celku</b><span>Jeden vlastník, jeden provozovatel, jedna brána. V Praze prakticky nenahraditelné.</span></li>
+        <li><b>Vlastní trafostanice</b><span>Energetická kapacita nad běžný standard přímo v areálu.</span></li>
+        <li><b>Poptávka bez inzerce</b><span>Zájemci o pronájem se ozývají průběžně i bez reklamy.</span></li>
+        <li><b>Firmy sem stěhují sídlo</b><span>Nejméně dvě větší firmy sem za dva roky přesunuly centrálu odjinud.</span></li>
+        <li><b>Víc menších nájemců</b><span>Nižší riziko, že odchod jednoho ohrozí celý areál.</span></li></ul></div>
+      <div class="sw w rv"><h3><i>W</i>Slabé stránky</h3><ul>
+        <li><b>Třicet let bez investic</b><span>Je to vidět na každé střeše, ploše i rozvaděči.</span></li>
+        <li><b>Pacht končí 1. 3. 2035</b><span>Krátký horizont zkracuje návratnost každé stavby.</span></li>
+        <li><b>Chybí kanalizace a rozvod vody</b><span>Na volných plochách nejde nabídnout nic se zázemím.</span></li>
+        <li><b>Objekty neodpovídají trhu</b><span>Haly jsou nevytápěné a nezateplené, trh chce menší a lepší prostory.</span></li>
+        <li><b>Chybí jednotná identita</b><span>Zvenku areál působí jako anonymní průmyslová plocha.</span></li></ul></div>
+      <div class="sw p rv"><h3><i>O</i>Příležitosti</h3><ul>
+        <li><b>Boom malých jednotek</b><span>Řemeslníci, e-shopy, autoservisy a mikrosklady hledají 50–150 m².</span></li>
+        <li><b>Větší sběrný dvůr a reuse centrum</b><span>Služba, která tu funguje, se může zdvojnásobit.</span></li>
+        <li><b>Identita jako výhoda</b><span>Okolní parky soutěží jen cenou. Areál se jménem se dá nabízet i jinak.</span></li>
+        <li><b>Energetika a sdílení elektřiny</b><span>S vlastní trafostanicí jsou možné fotovoltaika, úložiště i nabíjení.</span></li>
+        <li><b>Nové bydlení v sousedství</b><span>Noví obyvatelé potřebují drobné služby, sklady a zázemí.</span></li></ul></div>
+      <div class="sw t rv"><h3><i>T</i>Hrozby</h3><ul>
+        <li><b>Nové malé parky v okolí</b><span>Jsou novější a hezčí, novostavbou je neporazíme.</span></li>
+        <li><b>Zdražování stavebních prací</b><span>Každý rok odkladu prodražuje stejný rozsah.</span></li>
+        <li><b>Povolovací lhůty</b><span>U nové haly 6 až 11 měsíců kvůli kolektoru a dráze.</span></li>
+        <li><b>Odklad všeho až za konec pachtu</b><span>Obec by ztratila další roky, kdy se v areálu nic neděje.</span></li></ul></div>
     </div>
-    <div>
-      <p class="ph-desc" style="margin-bottom: 24px;">
-        Kompletní finanční model tří fází, analýza povinných oprav, přehled dostupných
-        dotací a rozhodovací matice pro zastupitele Dolních Měcholup. Podklad pro diskuzi
-        o prodloužení pachtu a budoucím směřování areálu Za Zastávkou 377.
-      </p>
-      <div class="ph-links">
-        <a class="ph-link" href="#srovnani">
-          <div class="phl-num">01 · SROVNÁNÍ FAZ</div>
-          <div class="phl-title">Finanční komparace všech tří fází</div>
-        </a>
-        <a class="ph-link" href="#opravy">
-          <div class="phl-num">02 · POVINNÉ OPRAVY</div>
-          <div class="phl-title">Analýza přílohy č. 2 — co opravit, co vynechat</div>
-        </a>
-        <a class="ph-link" href="#dotace">
-          <div class="phl-num">03 · DOTACE</div>
-          <div class="phl-title">Přehled dostupných zdrojů financování</div>
-        </a>
-        <a class="ph-link" href="#harmonogram">
-          <div class="phl-num">04 · HARMONOGRAM</div>
-          <div class="phl-title">Časová osa 2026–2035+</div>
-        </a>
-        <a class="ph-link" href="#rozhodnuti">
-          <div class="phl-num">05 · ROZHODNUTÍ</div>
-          <div class="phl-title">Matice pro zastupitele: co který souhlas přináší</div>
-        </a>
-      </div>
+    <div class="sw-x">
+      <div class="rv"><small>Silné × příležitosti</small><b>Vyhrát identitou, cenou jen zčásti</b><span>Velikost, trafostanice a jednotky od 50 m² nový park nenabídne. S jasnou identitou přestane být hlavním argumentem cena za metr.</span></div>
+      <div class="rv"><small>Slabé × příležitosti</small><b>Kanalizace odemyká všechno, ale až potom</b><span>Otevře zázemí, jednotky, reuse centrum i větší sběrný dvůr. V pachtu se nezaplatí, proto je prvním krokem další etapy.</span></div>
+      <div class="rv"><small>Silné × hrozby</small><b>Čekání není zdarma</b><span>Pachtovné běží a od roku 2030 vzroste o 30 %. Levné a rychlé moduly proto dávají smysl hned.</span></div>
+      <div class="rv"><small>Slabé × hrozby</small><b>Rozhoduje pořadí</b><span>Nejdřív to, co má nájemce a rychle se vrátí, potom základ, teprve pak velké stavby.</span></div>
     </div>
-  </div>
-</div>
+  </div></section>
 
-<div class="main">
+  <section class="sec" id="klienti" style="background:#e4e8e6"><div class="wrap">
+    <div class="sec-h rv"><p class="kick">Cílový klient</p><h2>Komu areál pronajmout</h2><p>Plán, který nemá odpověď na to, kdo si výsledek pronajme, je jen seznam stavebních prací. Šest skupin, ne jedna: kdyby areál stál na jednom velkém nájemci, jeho odchod by položil celý plán.</p></div>
+    <div class="seg" id="seg"></div>
+  </div></section>
 
-  <!-- COMPARISON -->
-  <div class="section" id="srovnani">
-    <div class="section-label">SROVNÁNÍ FÁZÍ</div>
-    <h2 class="section-title">Tři fáze — tři úrovně <em>ambice a výnosu</em></h2>
-    <p class="section-desc">Každá fáze je samostatně životaschopná. Níže kompletní srovnání klíčových parametrů pro rozhodování zastupitelů.</p>
-    <table class="comp-table">
-      <thead>
-        <tr>
-          <th class="h-base" style="width: 22%;">Parametr</th>
-          <th class="h-f1">Fáze 1 · Řemeslný HUB</th>
-          <th class="h-f2">Fáze 2 · Smart Campus ★</th>
-          <th class="h-f3">Fáze 3 · Filmový Park</th>
-        </tr>
-      </thead>
+  <section class="sec" id="konkurence"><div class="wrap">
+    <div class="sec-h rv"><p class="kick">Konkurence</p><h2>Proti novým malým parkům v okolí</h2><p>V okolí vznikají nové parky s malými halami. Jsou novější a hezčí a novostavbou je neporazíme. Areál Zastávka proti nim staví to, co nový park nabídnout nemůže.</p></div>
+    <div class="vs rv"><table>
+      <thead><tr><th></th><th>Areál Zastávka</th><th>Nový malý park</th></tr></thead>
       <tbody>
-        <tr>
-          <td class="row-label">Časový horizont</td>
-          <td class="f1-val"><span class="val-main val-f1">2025–2027</span></td>
-          <td class="f2-val"><span class="val-main val-f2">2028–2033</span></td>
-          <td class="f3-val"><span class="val-main val-f3">2033+</span></td>
-        </tr>
-        <tr>
-          <td class="row-label">Celková investice</td>
-          <td class="f1-val"><span class="val-main val-f1">14–20 mil. Kč</span><div class="val-sub">limit smlouvy 20 mil.</div></td>
-          <td class="f2-val"><span class="val-main val-f2">45–70 mil. Kč</span></td>
-          <td class="f3-val"><span class="val-main val-f3">350+ mil. Kč</span></td>
-        </tr>
-        <tr>
-          <td class="row-label">Max. riziko obce</td>
-          <td class="f1-val"><span class="val-main val-f1">10 mil. Kč</span><div class="val-sub">zbylé hradí BALLOON</div></td>
-          <td class="f2-val"><span class="val-main val-f2">10 mil. Kč</span><div class="val-sub">+ dotace dle schválení</div></td>
-          <td class="f3-val"><span class="val-main val-f3">10 mil. Kč</span><div class="val-sub">strategický investor</div></td>
-        </tr>
-        <tr>
-          <td class="row-label">Měsíční příjem</td>
-          <td class="f1-val"><span class="val-main val-f1">1,3–2,6 mil. Kč</span><div class="val-sub">vs. stávající 0,7 mil.</div></td>
-          <td class="f2-val"><span class="val-main val-f2">2,6–5,0 mil. Kč</span><div class="val-sub">3,7× více než dnes</div></td>
-          <td class="f3-val"><span class="val-main val-f3">2–7,5 mil. Kč</span><div class="val-sub">dle obsazenosti stagí</div></td>
-        </tr>
-        <tr>
-          <td class="row-label">Roční výnos</td>
-          <td class="f1-val"><span class="val-main val-f1">15–31 mil. Kč</span></td>
-          <td class="f2-val"><span class="val-main val-f2">31–60 mil. Kč</span></td>
-          <td class="f3-val"><span class="val-main val-f3">16–90 mil. Kč</span></td>
-        </tr>
-        <tr>
-          <td class="row-label">Návratnost investice</td>
-          <td class="f1-val"><span class="val-main val-f1">5–11 měsíců</span><div class="val-sub">nejrychlejší ze 3 fází</div></td>
-          <td class="f2-val"><span class="val-main val-f2">3–9 let</span><div class="val-sub">s dotacemi zkrátit</div></td>
-          <td class="f3-val"><span class="val-main val-f3">6–17 let (střed ~10)</span></td>
-        </tr>
-        <tr>
-          <td class="row-label">Podmínka pachtu</td>
-          <td class="f1-val"><span class="val-main" style="color: var(--green);">Žádná — stávající pacht</span></td>
-          <td class="f2-val"><span class="val-main val-f2">Prodloužení na 20+ let</span></td>
-          <td class="f3-val"><span class="val-main val-f3">Prodloužení na 50 let</span></td>
-        </tr>
-        <tr>
-          <td class="row-label">Míra rizika</td>
-          <td class="f1-val"><span class="val-main" style="color: var(--green);">Nízká ●○○○○</span></td>
-          <td class="f2-val"><span class="val-main val-f2">Střední ●●●○○</span></td>
-          <td class="f3-val"><span class="val-main val-f3">Vysoká ●●●●○</span><div class="val-sub">mitigovaná Dual-Use</div></td>
-        </tr>
-        <tr>
-          <td class="row-label">Nájemné</td>
-          <td class="f1-val"><span class="val-main val-f1">40–80 Kč/m²/měs.</span></td>
-          <td class="f2-val"><span class="val-main val-f2">80–150 Kč/m²/měs.</span></td>
-          <td class="f3-val"><span class="val-main val-f3">40–80 tis. Kč/den/stage</span></td>
-        </tr>
-        <tr>
-          <td class="row-label">Investice stává majetkem</td>
-          <td class="f1-val"><span class="val-main" style="color: var(--green);">✓ Dolních Měcholup</span></td>
-          <td class="f2-val"><span class="val-main" style="color: var(--green);">✓ Dolních Měcholup</span></td>
-          <td class="f3-val"><span class="val-main" style="color: var(--green);">✓ Dolních Měcholup</span></td>
-        </tr>
-        <tr>
-          <td class="row-label">Dostupné dotace</td>
-          <td class="f1-val"><span style="font-size: 11.5px; color: var(--ink-soft);">OP ŽP, SFŽP zeleň</span></td>
-          <td class="f2-val"><span style="font-size: 11.5px; color: var(--ink-soft);">RES+, ENERG ETS, OP ŽP, NPO</span></td>
-          <td class="f3-val"><span style="font-size: 11.5px; color: var(--ink-soft);">SFA, NPO Brownfieldy</span></td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
+        <tr><td>Velikost</td><td class="us"><span class="y">33 000 m²</span> v jednom celku, kancelář i hala vedle sebe</td><td>Řada hal stejné velikosti, kancelář nebo hala</td></tr>
+        <tr><td>Jednotky</td><td class="us"><span class="y">Od 50 m²</span>, sklady nad garážemi, později campus</td><td>Obvykle od stovek metrů</td></tr>
+        <tr><td>Energie</td><td class="us"><span class="y">Vlastní trafostanice</span>, nabíjení tahačů i aut</td><td>Běžná přípojka</td></tr>
+        <tr><td>Služby v místě</td><td class="us"><span class="y">Sběrný dvůr</span>, později reuse centrum a recepce</td><td>Bez služeb pro okolí</td></tr>
+        <tr><td>Vzhled</td><td class="us">Dnes slabina, <span class="y">plán ji mění</span> identitou areálu</td><td><span class="y">Nový</span></td></tr>
+        <tr><td>Cena</td><td class="us">Soutěží identitou, <span class="y">cenou jen zčásti</span></td><td>Soutěží hlavně cenou</td></tr>
+      </tbody></table></div>
+  </div></section>
 
-  <!-- REPAIRS -->
-  <div class="section" id="opravy">
-    <div class="section-label">POVINNÉ OPRAVY · PŘÍLOHA Č. 2 PACHTU</div>
-    <h2 class="section-title">Jak ušetřit <em>5–8 mil. Kč</em> na povinných opravách</h2>
-    <p class="section-desc">
-      Příloha č. 2 pachtu ukládá 14 oprav v celkové výši 11–20 mil. Kč. Analýza ukazuje, že 7 z nich se týká budov plánovaných k demolici nebo přestavbě v Fázi 2 či 3 — jejich provedení nyní by byly peníze vyhozené oknem. <strong>Doporučení pro obec: provést jen 7 kritických oprav a ušetřených 5–8 mil. Kč přesměrovat do smysluplných investic.</strong>
-    </p>
-    <div class="repairs-grid">
-      <div class="repair-group">
-        <div class="rg-title always">✓ Vždy provést — 7 kritických oprav (pol. 3, 4, 7, 9, 11, 12, 13)</div>
-        <div class="repair-item">
-          <div class="r-icon r-icon-yes">✓</div>
-          <div class="r-content">
-            <div class="r-name"><span style="font-family:'DM Mono',monospace;font-size:9px;color:var(--concrete);margin-right:8px;">#3</span>Areálové osvětlení LED (26 ks)</div>
-            <div class="r-desc">Bezpečnost provozu. Návratnost LED 1–3 roky ze snížených nákladů na energie. Nelze odkládat.</div>
-            <div class="r-cost">Odh. náklady: 300–500 tis. Kč</div>
-          </div>
-        </div>
-        <div class="repair-item">
-          <div class="r-icon r-icon-yes">✓</div>
-          <div class="r-content">
-            <div class="r-name"><span style="font-family:'DM Mono',monospace;font-size:9px;color:var(--concrete);margin-right:8px;">#4</span>Zpevněné plochy a komunikace</div>
-            <div class="r-desc">Nutné vždy. Fáze 2: koordinovat s krajinářem (zelená promenáda). Fáze 3: přesun filmové techniky a těžkých vozidel.</div>
-            <div class="r-cost">Odh. náklady: 2,5–5,5 mil. Kč</div>
-          </div>
-        </div>
-        <div class="repair-item">
-          <div class="r-icon r-icon-yes">✓</div>
-          <div class="r-content">
-            <div class="r-name"><span style="font-family:'DM Mono',monospace;font-size:9px;color:var(--concrete);margin-right:8px;">#7</span>Elektroměrové rozvaděče (20 ks)</div>
-            <div class="r-desc">Zákonná povinnost — legální měření, bezpečnost. Fáze 3: dimenzovat na vyšší proudy pro produkční zátěž.</div>
-            <div class="r-cost">Odh. náklady: 600 tis. – 1 mil. Kč</div>
-          </div>
-        </div>
-        <div class="repair-item">
-          <div class="r-icon r-icon-yes">✓</div>
-          <div class="r-content">
-            <div class="r-name"><span style="font-family:'DM Mono',monospace;font-size:9px;color:var(--concrete);margin-right:8px;">#9</span>Hromosvody (3 budovy)</div>
-            <div class="r-desc">Zákonná povinnost dle ČSN EN 62305. Nelze odložit bez právního rizika. Nízké náklady, nulová alternativa.</div>
-            <div class="r-cost">Odh. náklady: 150–300 tis. Kč</div>
-          </div>
-        </div>
-        <div class="repair-item">
-          <div class="r-icon r-icon-yes">✓</div>
-          <div class="r-content">
-            <div class="r-name"><span style="font-family:'DM Mono',monospace;font-size:9px;color:var(--concrete);margin-right:8px;">#11</span>Trafostanice TS 7435</div>
-            <div class="r-desc">Kritická infrastruktura napájení celého areálu. Pro Fázi 3 (LED Volume Stage): absolutní prerekvizita — bez ní projekt není realizovatelný.</div>
-            <div class="r-cost">Odh. náklady: 500 tis. – 1,5 mil. Kč</div>
-          </div>
-        </div>
-        <div class="repair-item">
-          <div class="r-icon r-icon-yes">✓</div>
-          <div class="r-content">
-            <div class="r-name"><span style="font-family:'DM Mono',monospace;font-size:9px;color:var(--concrete);margin-right:8px;">#13</span>Kanalizace — průzkum 550 bm</div>
-            <div class="r-desc">Zákonná povinnost. Průzkum odhalí skryté havárie. Nutné pro povolení jakékoliv budoucí výstavby. Nelze podmínit variantou.</div>
-            <div class="r-cost">Odh. náklady: 200–400 tis. Kč</div>
-          </div>
-        </div>
-        <div class="repair-item">
-          <div class="r-icon r-icon-yes">✓</div>
-          <div class="r-content">
-            <div class="r-name"><span style="font-family:'DM Mono',monospace;font-size:9px;color:var(--concrete);margin-right:8px;">#12</span>Ochozy komínu — oprava a vyčištění</div>
-            <div class="r-desc">Zákonná povinnost — bezpečnost. Oprava a vyčištění 2 ochozů komínu na poz. 642/22, celkem 28 bm. Riziko uvolnění zdiva. Komín zůstává ve všech fázích rozvoje.</div>
-            <div class="r-cost">Odh. náklady: 50 tis. Kč</div>
-          </div>
-        </div>
-      </div>
-      <div class="repair-group">
-        <div class="rg-title none">✗ Neprovádět — 7 položek dotčených budoucí výstavbou (pol. 1, 2, 5, 6, 8, 10, 14)</div>
-        <div class="repair-item">
-          <div class="r-icon r-icon-skip">✗</div>
-          <div class="r-content">
-            <div class="r-name"><span style="font-family:'DM Mono',monospace;font-size:9px;color:var(--concrete);margin-right:8px;">#1</span>Střecha výtopny (1 289 m²)</div>
-            <div class="r-desc">Výtopna je při Fázi 3 určena k demolici nebo přestavbě na sound stage. Jakákoliv oprava střechy — plná i přípravná — je investicí do budovy, která zanikne. Doporučení: neprovádět vůbec.</div>
-            <div class="r-cost">Odh. náklady: 3,2–4,5 mil. Kč · <strong>Doporučení: neprovádět</strong></div>
-          </div>
-        </div>
-        <div class="repair-item">
-          <div class="r-icon r-icon-skip">✗</div>
-          <div class="r-content">
-            <div class="r-name"><span style="font-family:'DM Mono',monospace;font-size:9px;color:var(--concrete);margin-right:8px;">#2</span>Hlavní rozvaděč výtopny</div>
-            <div class="r-desc">Výtopna je při Fázi 3 určena k demolici nebo přestavbě na sound stage. Nový rozvaděč by byl součástí nové výstavby. Investice teď = vyhozené peníze.</div>
-            <div class="r-cost">Odh. náklady: 300–800 tis. Kč · <strong>Doporučení: neprovádět</strong></div>
-          </div>
-        </div>
-        <div class="repair-item">
-          <div class="r-icon r-icon-skip">✗</div>
-          <div class="r-content">
-            <div class="r-name"><span style="font-family:'DM Mono',monospace;font-size:9px;color:var(--concrete);margin-right:8px;">#5</span>Střecha olejového hospodářství (642/24)</div>
-            <div class="r-desc">Budova olejového hospodářství na poz. 642/24 (148 m²) je dotčena plánovanou výstavbou Fáze 2/3. Generální oprava střechy by byla ve Fázi 2 nebo 3 zbořena nebo přestavěna.</div>
-            <div class="r-cost">Odh. náklady: 250 tis. Kč · <strong>Doporučení: neprovádět</strong></div>
-          </div>
-        </div>
-        <div class="repair-item">
-          <div class="r-icon r-icon-skip">✗</div>
-          <div class="r-content">
-            <div class="r-name"><span style="font-family:'DM Mono',monospace;font-size:9px;color:var(--concrete);margin-right:8px;">#6</span>Interiér výtopny — omítky, schodiště, WC</div>
-            <div class="r-desc">Výtopna je určena k demolici nebo přestavbě na sound stage (Fáze 3). Jakékoliv interiérové opravy — omítky, schodiště, WC zázemí — jsou investicí do prostoru, který zanikne nebo bude kompletně přebudován.</div>
-            <div class="r-cost">Odh. náklady: 600 tis. – 1,2 mil. Kč · <strong>Doporučení: neprovádět</strong></div>
-          </div>
-        </div>
-        <div class="repair-item">
-          <div class="r-icon r-icon-skip">✗</div>
-          <div class="r-content">
-            <div class="r-name"><span style="font-family:'DM Mono',monospace;font-size:9px;color:var(--concrete);margin-right:8px;">#8</span>Plynové kotelny — výměna 6 kotlů</div>
-            <div class="r-desc">Kotelny se nachází v budově výtopny, která je určena k demolici nebo přestavbě na sound stage (Fáze 3). Nové plynové kotle ani tepelná čerpadla nemají smysl instalovat do budovy, která zanikne. Energetika bude řešena v rámci nové výstavby.</div>
-            <div class="r-cost">Odh. náklady: 600 tis. – 1 mil. Kč · <strong>Doporučení: neprovádět</strong></div>
-          </div>
-        </div>
-        <div class="repair-item">
-          <div class="r-icon r-icon-skip">✗</div>
-          <div class="r-content">
-            <div class="r-name"><span style="font-family:'DM Mono',monospace;font-size:9px;color:var(--concrete);margin-right:8px;">#10</span>Oprava střech — objekty 642/26, 27</div>
-            <div class="r-desc">Menší objekty na poz. 642/26 a 642/27 (asfaltové pásy, 73 a 90 m²) jsou dotčeny budoucí výstavbou kampusu nebo filmového parku. Oprava střech by byla v dalších fázích zbytečná.</div>
-            <div class="r-cost">Odh. náklady: 100 tis. Kč · <strong>Doporučení: neprovádět</strong></div>
-          </div>
-        </div>
-        <div class="repair-item">
-          <div class="r-icon r-icon-skip">✗</div>
-          <div class="r-content">
-            <div class="r-name"><span style="font-family:'DM Mono',monospace;font-size:9px;color:var(--concrete);margin-right:8px;">#14</span>Oplocení a vrata (400 bm, 5 vrat)</div>
-            <div class="r-desc">Perimetr areálu bude plně rekonstruován v rámci Fáze 2 (nové vstupy pro kampus) a Fáze 3 (filmový park). Oprava stávajícího oplocení nyní = náklady navíc před plánovanou rekonstrukcí perimetru.</div>
-            <div class="r-cost">Odh. náklady: 250 tis. Kč · <strong>Doporučení: neprovádět</strong></div>
-          </div>
-        </div>
-      </div>
+  <section class="sec" id="proc-az-po" style="background:var(--deep);color:#fff"><div class="wrap">
+    <div class="sec-h rv"><p class="kick" style="color:var(--brand)">Princip plánu</p><h2 style="color:#fff">Vize je delší než pacht</h2><p style="color:#a9b6be">Areál o 33 000 m² se nedá rozvinout za osm let. Plán proto píšeme jako vizi na dvacet a více let a uvnitř vyznačujeme, co se stihne do 1. 3. 2035.</p></div>
+    <div class="sw-x" style="grid-template-columns:repeat(3,1fr)">
+      <div class="rv" style="background:#1f2b33"><small>Krátký pacht</small><b>Osm let na třicetiletý odpis</b><span>Stavba v cizím majetku se odepisuje třicet let. Do konce pachtu se stihne jen malá část.</span></div>
+      <div class="rv" style="background:#1f2b33"><small>Daně při předání</small><b>Zbytek se na konci dodaní</b><span>Co se do konce pachtu neodepíše, se při předání obci daní. Velké stavby se proto v pachtu nedají unést.</span></div>
+      <div class="rv" style="background:#1f2b33"><small>Rozhoduje obec</small><b>Strop 20 mil. a výběr modulů</b><span>Nad limit může obec plán odmítnout a z plánu si vybírá rozsah. Plán musí dávat smysl i po částech.</span></div>
     </div>
-    <div class="savings-banner">
-      <div class="sb-item">
-        <div class="sb-val">5–8 mil. Kč</div>
-        <div class="sb-label">CELKOVÁ MOŽNÁ ÚSPORA (neprovádění pol. 1, 2, 5, 6, 8, 10, 14)</div>
-      </div>
-      <div class="sb-item">
-        <div class="sb-val">→ Architektonická studie</div>
-        <div class="sb-label">PŘESMĚROVÁNÍ ÚSPOR</div>
-      </div>
-      <div class="sb-item">
-        <div class="sb-val">+ Kontejnerová infrastruktura</div>
-        <div class="sb-label">A ZELENÉ PLOCHY FÁZE 1</div>
-      </div>
+  </div></section>
+
+  <section class="sec" id="strategie"><div class="wrap">
+    <div class="sec-h rv"><p class="kick" style="color:var(--b)">Strategie Prahy</p><h2>Kam areál zapadá v plánech města</h2><p>Vize vychází z koncepčních dokumentů hlavního města. Podrobný rozbor je v <a href="/historie-03-2026/strategie.html" style="color:var(--b);font-weight:700">původním konceptu z března 2026</a>.</p></div>
+    <div class="strat">
+      <div class="st rv"><small>Strategický plán hl. m. Prahy</small><h3>Prosperující a kreativní metropole</h3><p>Pracovní místa, drobné podnikání, dílny a kreativní obory v místě.</p></div>
+      <div class="st rv"><small>Metropolitní plán</small><h3>Růst dovnitř, ne do polí</h3><p>Město chce rozvíjet brownfieldy místo nových ploch na okraji. Areál Zastávka je přesně takové území.</p></div>
+      <div class="st rv"><small>Klimatický plán a cirkulární Praha</small><h3>Reuse, úspory a vlastní energie</h3><p>Reuse centrum, zateplené haly, fotovoltaika na střechách a sdílení elektřiny.</p></div>
+      <div class="st rv"><small>Dostupnost</small><h3>Město krátkých vzdáleností</h3><p>Autobusy MHD u areálu a vlaková zastávka Horní Měcholupy v docházkové vzdálenosti.</p></div>
     </div>
-  </div>
+  </div></section>
 
-  <!-- FUNDING -->
-  <div class="section" id="dotace">
-    <div class="section-label">DOTAČNÍ PŘÍLEŽITOSTI</div>
-    <h2 class="section-title">Dostupné zdroje <em>financování</em></h2>
-    <p class="section-desc">Přehled dotačních titulů relevantních pro jednotlivé fáze projektu. Celkový dotační potenciál: 20–30 mil. Kč pro Fáze 1+2.</p>
-    <div class="funding-grid">
-      <div class="fund-card">
-        <div class="fc-header">
-          <div>
-            <div class="fc-name">RES+ Modernizační fond</div>
-            <div class="fc-program">SFŽP · MŽP · PRŮBĚŽNÁ VÝZVA</div>
-          </div>
-          <div class="fc-badge fc-badge-amber">F2</div>
-        </div>
-        <div class="fc-amount">50 % nákladů FVE</div>
-        <div class="fc-desc">Podpora fotovoltaických elektráren a úspor energie. Pro FVE 200 kWp = 2–2,8 mil. Kč dotace. Snadno dosažitelný, standardní žádost.</div>
-        <div class="fc-phases">
-          <span class="fc-phase-dot fcp-2">FÁZE 2</span>
-        </div>
-      </div>
-      <div class="fund-card">
-        <div class="fc-header">
-          <div>
-            <div class="fc-name">ENERG ETS</div>
-            <div class="fc-program">MPO · VÝZVA PRAVIDELNÁ</div>
-          </div>
-          <div class="fc-badge fc-badge-amber">F2</div>
-        </div>
-        <div class="fc-amount">30–50 % nákladů</div>
-        <div class="fc-desc">Podpora energetické efektivity průmyslových budov. Tepelná čerpadla, izolace, výměna oken. Pro areál odh. 3–8 mil. Kč dotace.</div>
-        <div class="fc-phases">
-          <span class="fc-phase-dot fcp-2">FÁZE 2</span>
-        </div>
-      </div>
-      <div class="fund-card">
-        <div class="fc-header">
-          <div>
-            <div class="fc-name">OP ŽP SC 1.5</div>
-            <div class="fc-program">SFŽP · OPERAČNÍ PROGRAM ŽP</div>
-          </div>
-          <div class="fc-badge fc-badge-green">F1+F2</div>
-        </div>
-        <div class="fc-amount">40–85 % nákladů</div>
-        <div class="fc-desc">Zelená infrastruktura ve městech: stromy, travnaté plochy, mokřady, zelené střechy. Aplikovatelné od Fáze 1 (Doplňková zeleň) i Fáze 2 (střechy hal).</div>
-        <div class="fc-phases">
-          <span class="fc-phase-dot fcp-1">FÁZE 1</span>
-          <span class="fc-phase-dot fcp-2">FÁZE 2</span>
-        </div>
-      </div>
-      <div class="fund-card">
-        <div class="fc-header">
-          <div>
-            <div class="fc-name">SFŽP — Komunita &amp; sadba</div>
-            <div class="fc-program">SFŽP · PRŮBĚŽNÁ VÝZVA</div>
-          </div>
-          <div class="fc-badge fc-badge-green">F1</div>
-        </div>
-        <div class="fc-amount">50–80 % nákladů</div>
-        <div class="fc-desc">Komunitní výsadba a veřejné sadové úpravy. Pro Doplňková zeleň podél Za Zastávkou — výsadba stromů a trvalkové plochy. Relativně snadná žádost.</div>
-        <div class="fc-phases">
-          <span class="fc-phase-dot fcp-1">FÁZE 1</span>
-        </div>
-      </div>
-      <div class="fund-card">
-        <div class="fc-header">
-          <div>
-            <div class="fc-name">NPO Brownfieldy</div>
-            <div class="fc-program">MMR · NÁRODNÍ PLÁN OBNOVY</div>
-          </div>
-          <div class="fc-badge fc-badge-film">F2+F3</div>
-        </div>
-        <div class="fc-amount">3–500 mil. Kč</div>
-        <div class="fc-desc">Revitalizace průmyslových brownfieldů. Velký dotační titul s potenciálem pokrýt podstatnou část investice do hal a infrastruktury. Vyžaduje studie.</div>
-        <div class="fc-phases">
-          <span class="fc-phase-dot fcp-2">FÁZE 2</span>
-          <span class="fc-phase-dot fcp-3">FÁZE 3</span>
-        </div>
-      </div>
-      <div class="fund-card">
-        <div class="fc-header">
-          <div>
-            <div class="fc-name">SFA — Filmová infrastruktura</div>
-            <div class="fc-program">STÁTNÍ FOND PRO KINEMATOGRAFII</div>
-          </div>
-          <div class="fc-badge fc-badge-film">F3</div>
-        </div>
-        <div class="fc-amount">Cash rebate 25–35 %</div>
-        <div class="fc-desc">Podpora výstavby filmové infrastruktury a cash rebate pro produkce točící v ČR. Od 1. 1. 2025. Klíčový nástroj pro přilákání zahraničních produkcí do areálu.</div>
-        <div class="fc-phases">
-          <span class="fc-phase-dot fcp-3">FÁZE 3</span>
-        </div>
-      </div>
+  <section class="sec" id="prinos" style="background:#e4e8e6"><div class="wrap">
+    <div class="sec-h rv"><p class="kick">Přínos pro městskou část</p><h2>Co tím obec získá</h2></div>
+    <div class="strat" style="grid-template-columns:repeat(3,1fr)">
+      <div class="st rv"><h3>Zhodnocený majetek</h3><p>Opravené objekty, hala č. 10, místo pro sklady a přípojka pro nabíjení. Z poloviny zaplacené pachtýřem a obecní od první cihly.</p></div>
+      <div class="st rv"><h3>Vyšší pachtovné</h3><p>Od roku 2030 o 30 % víc, zaplacené z vyšších tržeb opraveného areálu. Riziko obsazenosti nese pachtýř.</p></div>
+      <div class="st rv"><h3>Služby pro občany</h3><p>Zachovaný a rozšířený sběrný dvůr a reuse centrum, které dnes v okolí chybí.</p></div>
+      <div class="st rv"><h3>Práce v místě</h3><p>Každý pronajatý metr je někdo, kdo sem jezdí pracovat a v okolí nakupuje a obědvá.</p></div>
+      <div class="st rv"><h3>Místo pro živnostníky</h3><p>Jednotky od 50 m² jsou dostupné tak, jak dnes v Praze skoro nic.</p></div>
+      <div class="st rv"><h3>Rozhodování po částech</h3><p>U každého modulu je jasné, čeho se týká a kdy na něj dojde. Obec si vybírá rozsah.</p></div>
     </div>
-    <div style="margin-top:24px; background:var(--ink); border-left:5px solid var(--amber); padding:24px 28px; display:grid; grid-template-columns:auto 1fr; gap:20px; align-items:start;">
-      <div style="font-size:28px; padding-top:2px;">🤝</div>
-      <div>
-        <div style="font-family:'DM Mono',monospace; font-size:9px; letter-spacing:0.2em; color:var(--amber-light); margin-bottom:8px;">FÁZE 2 A 3 · NEZBYTNÁ PODMÍNKA</div>
-        <div style="font-family:'DM Sans',sans-serif; font-size:18px; font-weight:600; color:white; margin-bottom:10px; line-height:1.3;">Soukromí investoři — klíčový prvek pro Fáze 2 a 3</div>
-        <div style="font-size:12.5px; color:rgba(255,255,255,0.72); line-height:1.7;">Dotace pokrývají část nákladů, ale nemohou být jediným zdrojem financování rozsáhlejších fází. Pro realizaci Fáze 2 (Smart Campus) a Fáze 3 (Filmový Park) je nezbytné zajistit soukromé investory. Tím pádem bude nutná aktivní součinnost obce — zejména při vyjednávání podmínek pachtu a při jednáních s potenciálními investory. Balloon Light tento proces koordinuje a má kontakty v relevantním prostředí.</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- TIMELINE -->
-  <div class="section" id="harmonogram">
-    <div class="section-label">HARMONOGRAM</div>
-    <h2 class="section-title">Časová osa <em>2026–2035+</em></h2>
-    <div class="timeline-full">
-      <div class="tl-event ev-prep">
-        <div class="tl-event-header">
-          <div class="tl-event-period">Q1–Q2 2026</div>
-          <div class="tl-event-tag tag-prep">DISKUZE</div>
-        </div>
-        <div class="tl-event-title">Sbírání vstupů & příprava diskuze</div>
-        <div class="tl-event-desc">Probíhá diskuze o záměru — sbírání vstupů od zastupitelů, obce a okolí. Upřesňování vize areálu na základě zpětné vazby. Příprava podkladů pro formální prezentaci. Paralelně probíhá interní příprava architektonické studie a průzkumů.</div>
-      </div>
-      <div class="tl-event ev-prep">
-        <div class="tl-event-header">
-          <div class="tl-event-period">Q3 2026</div>
-          <div class="tl-event-tag tag-prep">DISKUZE</div>
-        </div>
-        <div class="tl-event-title">Předložení plánu obci · DISKUZE o prodloužení pachtu</div>
-        <div class="tl-event-desc">Formální prezentace Plánu Zefektivnění zastupitelům. Zahájení jednání o podmínkách prodloužení pachtu (20+ let pro Fázi 2). Podání žádosti o dotace OP ŽP a SFŽP.</div>
-      </div>
-      <div class="tl-event ev-prep">
-        <div class="tl-event-header">
-          <div class="tl-event-period">Q3–Q4 2026</div>
-          <div class="tl-event-tag tag-prep">OPRAVY</div>
-        </div>
-        <div class="tl-event-title">Prioritní povinné opravy + Hala č. 5</div>
-        <div class="tl-event-desc">Realizace kritických oprav z Přílohy č. 2: elektroměrové rozvaděče (#7), hromosvod, LED osvětlení, trafostanice, komín. Přesměrování úspor (5–8 mil.) do přípravy Fáze 1. <strong>Zateplení a zavedení plynového vytápění Haly č. 5</strong> — jediné haly areálu neplánované ke zbourání, vhodné pro všechny tři fáze rozvoje.</div>
-      </div>
-      <div class="tl-event ev-f1">
-        <div class="tl-event-header">
-          <div class="tl-event-period">2026–2027</div>
-          <div class="tl-event-tag tag-f1">FÁZE 1</div>
-        </div>
-        <div class="tl-event-title">Řemeslný HUB — realizace</div>
-        <div class="tl-event-desc">Instalace 40–60 kontejnerů podél Za Zastávkou. Výsadba doplňkové zeleně s dotací SFŽP/OP ŽP. Zpevnění komunikací a napojení na inženýrské sítě. Obsazování nájemníky od 1. kontejneru.</div>
-      </div>
-      <div class="tl-event ev-f2">
-        <div class="tl-event-header">
-          <div class="tl-event-period">2028–2033</div>
-          <div class="tl-event-tag tag-f2">FÁZE 2 (podmínka: pacht 20+ let)</div>
-        </div>
-        <div class="tl-event-title">Smart Campus — realizace</div>
-        <div class="tl-event-desc">Adaptace průmyslových hal, zelené střechy, doplnění staveb zelení, LED komín, FVE 200 kWp, tepelná čerpadla. Makerspace a kreativní kampus. Plné obsazení ~2031–2032.</div>
-      </div>
-      <div class="tl-event ev-f3">
-        <div class="tl-event-header">
-          <div class="tl-event-period">2033+</div>
-          <div class="tl-event-tag tag-f3">FÁZE 3 (podmínka: pacht 50 let + investor)</div>
-        </div>
-        <div class="tl-event-title">Filmový Park — realizace</div>
-        <div class="tl-event-desc">Výstavba 3 sound stages (Stage 01 + LED Volume Stage 02 + zázemí Stage 03), produkční zázemí. Strategický investor, SFA dotace na infrastrukturu. Cíl: první produkce 2036–2037.</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- DECISION MATRIX -->
-  <div class="section" id="rozhodnuti">
-    <div class="section-label">ROZHODOVACÍ MATICE PRO ZASTUPITELE</div>
-    <h2 class="section-title">Co zvážit při posuzování <em>jednotlivých fází</em></h2>
-    <p class="section-desc">Dolní Měcholupy může vstoupit do projektu na libovolné úrovni. Pro každou fázi jsou zde klíčové přínosy, podmínky a rizika, která je třeba vzít v úvahu.</p>
-    <div class="decision-grid">
-      <div class="decision-card dc-f1">
-        <div class="dc-header">SOUHLAS ÚROVNĚ 1 · NÁVRH PRO STÁVAJÍCÍ PACHT</div>
-        <div class="dc-title">Fáze 1 + příprava dalších fází v rámci stávajícího pachtu</div>
-        <div class="dc-items">
-          <div class="dc-item"><span class="dc-check">✓</span><span>Relativně rychlé zvýšení příjmu: +600 tis. – 1,9 mil. Kč/měs.</span></div>
-          <div class="dc-item"><span class="dc-check">✓</span><span>Kontejnerový park + Doplňková zeleň pro Dolní Měcholupy</span></div>
-          <div class="dc-item"><span class="dc-check">✓</span><span><strong>Hala č. 5:</strong> zateplení + plynové vytápění — investice bezpečná ve všech 3 fázích</span></div>
-          <div class="dc-item"><span class="dc-check">✓</span><span>Max. riziko obce: 10 mil. Kč · celkový limit smlouvy 20 mil. Kč</span></div>
-          <div class="dc-item"><span class="dc-check">✓</span><span>Kontejnery přemístitelné — reversibilní investice</span></div>
-          <div class="dc-item"><span class="dc-check">✓</span><span><strong>Architektonická studie</strong> — projektová příprava Fází 2 a 3</span></div>
-          <div class="dc-item"><span class="dc-check">✓</span><span><strong>Průzkumy &amp; geodézie</strong> — podklady pro stavební povolení</span></div>
-          <div class="dc-item"><span class="dc-check">✓</span><span><strong>Dotační příprava</strong> — žádosti RES+, OP ŽP, NPO Brownfieldy</span></div>
-          <div class="dc-item"><span class="dc-check">✓</span><span><strong>Hledání investora</strong> — oslovení strategických partnerů pro Fáze 2 a 3</span></div>
-        </div>
-        <div style="margin-top:14px; padding:10px 12px; background:rgba(240,184,69,0.12); border:1px solid rgba(240,184,69,0.3); font-size:11.5px; color:#4a4540; line-height:1.6;">
-          💡 <strong>Klíčový princip:</strong> Až zastupitelé rozhodnou o prodloužení pachtu, veškerá příprava je hotová — projekt pokračuje bez prodlení.
-        </div>
-        <div class="dc-condition">PŘEDPOKLAD: Viz <a href="realita.html" style="color:var(--green); font-weight:600;">předpoklady a komplikace v Reality Checku →</a></div>
-      </div>
-      <div class="decision-card dc-f2">
-        <div class="dc-header">SOUHLAS ÚROVNĚ 2 · ZLATÝ STŘED ★</div>
-        <div class="dc-title">Prodloužení pachtu na 20+ let → Fáze 1 + 2</div>
-        <div class="dc-items">
-          <div class="dc-item"><span class="dc-check">✓</span><span>Příjem 2,6–5 mil. Kč/měs. = 3,7× více než dnes</span></div>
-          <div class="dc-item"><span class="dc-check">✓</span><span>Kreativní kampus, LED komín, veřejný park, FVE</span></div>
-          <div class="dc-item"><span class="dc-check">✓</span><span>Dotace až 25–30 mil. Kč (RES+, ENERG, OP ŽP, NPO)</span></div>
-          <div class="dc-item"><span class="dc-check">✓</span><span>Identita Dolních Měcholup jako kreativní čtvrti</span></div>
-          <div class="dc-item"><span class="dc-check">✗</span><span>Střední riziko — přijatelné s dotacemi</span></div>
-        </div>
-        <div class="dc-condition">PODMÍNKA: PRODLOUŽENÍ PACHTU · NUTNÁ SOUČINNOST OBCE PŘI HLEDÁNÍ SOUKROMÉHO INVESTORA</div>
-      </div>
-      <div class="decision-card dc-f3">
-        <div class="dc-header">SOUHLAS ÚROVNĚ 3 · VIZIONÁŘSKÝ</div>
-        <div class="dc-title">Prodloužení pachtu na 50 let → všechny 3 fáze</div>
-        <div class="dc-items">
-          <div class="dc-item"><span class="dc-check">✓</span><span>Roční výnos 16–90 mil. Kč z filmového studia</span></div>
-          <div class="dc-item"><span class="dc-check">✓</span><span>Dolní Měcholupy jako mezinárodní filmová destinace</span></div>
-          <div class="dc-item"><span class="dc-check">✓</span><span>Dual-Use pojistka: i bez úspěchu vznikne logistická hala</span></div>
-          <div class="dc-item"><span class="dc-check">✓</span><span>Investici zajišťuje soukromý strategický investor</span></div>
-          <div class="dc-item"><span class="dc-check">✗</span><span>Vyžaduje nejdelší závazek a hledání investora</span></div>
-        </div>
-        <div class="dc-condition">PODMÍNKA: PACHT 50 LET + STRATEGICKÝ INVESTOR</div>
-      </div>
-    </div>
-  </div>
-
-</div>
-
-<!-- CONCLUSION -->
-<div class="conclusion">
-  <div class="conc-inner">
-    <div class="conc-eyebrow">ZÁVĚR ANALYTICKÉHO DOKUMENTU · BŘEZEN 2026</div>
-    <h2 class="conc-title">Unikátní příležitost,<br><em>tři úrovně ambice</em></h2>
-    <p class="conc-text">
-      Areál Za Zastávkou 377 představuje unikátní příležitost pro proměnu industriálního
-      brownfieldu, která se opakuje jednou za generaci. Fáze 1 je realizovatelná ihned
-      ze stávajícího pachtu bez jakéhokoliv dalšího rozhodnutí zastupitelů — a přináší
-      relativně rychlé zvýšení příjmu a zkvalitnění prostředí.
-    </p>
-    <p class="conc-text">
-      Fáze 2 (Smart Campus) s prodloužením pachtu na 20 let je zlatý střed — dostatečně
-      ambiciózní pro mezinárodní věhlas, realizovatelný s dotacemi, bezpečný pro obec.
-      Fáze 3 (Filmový Park) využívá historické okno kapacitní krize pražských studií
-      a staví Dolní Měcholupy na světovou mapu filmových destinací — s Dual-Use pojistkou.
-    </p>
-    <div class="conc-btns">
-      <a class="btn btn-green" href="faze1.html">Fáze 1 — ihned →</a>
-      <a class="btn btn-amber" href="faze2.html">Fáze 2 — zlatý střed →</a>
-      <a class="btn btn-film" href="faze3.html">Fáze 3 — vizionářská →</a>
-      <a class="btn btn-outline" href="index.html">← Zpět na přehled</a>
-    </div>
-  </div>
-</div>
-
-<!-- FOOTER NAV -->
-<div class="phase-nav">
-  <a class="phase-nav-back" href="faze3.html">← Fáze 3 – Filmový Park</a>
-  <div class="footer-copy">BALLOON · light · Praha · Areál Za Zastávkou 377 · Dolní Měcholupy · Vize areálu 2026</div>
-</div>
-
-
-
-<!-- BOTPRESS CHATBOT -->
-<script src="https://cdn.botpress.cloud/webchat/v3.6/inject.js"></script>
-<script src="https://files.bpcontent.cloud/2026/04/20/20/20260420203454-36N7UADN.js" defer></script>
-
+  </div></section>
+</main>
+<footer class="ft"><div class="wrap ft-in">
+  <img src="/img/logo_white.png" alt="Areál Zastávka">
+  <div><p>Vize a Plán rozvoje areálu Zastávka, Za Zastávkou 377, Praha – Dolní Měcholupy. Jeho součástí je Plán zefektivnění podle pachtovní smlouvy, který pachtýř podává městské části. Čísla jsou odhady v Kč bez DPH v cenách roku 2026, vizualizace a fotomontáže jsou ilustrační. Stav k 16. 12. 2026.</p>
+  <a class="hist" href="/historie-03-2026/index.html">Historie diskuze 03/2026</a></div>
+  <nav><a href="/">Příběh</a><a href="/mapa">Mapa</a><a href="/plan">Plán do 2035</a><a href="/vize">Vize po 2035</a><a href="/analyza">Proč a pro koho</a></nav>
+</div></footer>
+<script src="/data.js"></script><script src="/site.js"></script>
 <script>
-/* SCROLL REVEAL */
-(function () {
-  if (!('IntersectionObserver' in window)) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var s = document.createElement('style');
-  s.textContent =
-    '.sr{opacity:0;transform:translateY(22px);' +
-    'transition:opacity .58s cubic-bezier(.4,0,.2,1),transform .58s cubic-bezier(.4,0,.2,1)}' +
-    '.sr.in{opacity:1;transform:translateY(0)}' +
-    '.sr.d1{transition-delay:.09s}.sr.d2{transition-delay:.18s}' +
-    '.sr.d3{transition-delay:.27s}.sr.d4{transition-delay:.36s}';
-  document.head.appendChild(s);
-
-  var obs = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); }
-    });
-  }, { threshold: 0.06, rootMargin: '0px 0px -40px 0px' });
-
-  var vh = window.innerHeight;
-
-  /* Register elements; stagger=true groups siblings by parent and adds d1-d4 delays */
-  function reg(sel, stagger) {
-    var els = Array.from(document.querySelectorAll(sel));
-    if (stagger) {
-      var map = new Map();
-      els.forEach(function (el) {
-        var p = el.parentElement;
-        if (!map.has(p)) map.set(p, []);
-        map.get(p).push(el);
-      });
-      map.forEach(function (grp) {
-        grp.forEach(function (el, i) { if (i > 0 && i <= 4) el.dataset.srD = i; });
-      });
-    }
-    els.forEach(function (el) {
-      if (el.getBoundingClientRect().top >= vh - 40) {
-        el.classList.add('sr');
-        if (el.dataset.srD) el.classList.add('d' + el.dataset.srD);
-        obs.observe(el);
-      }
-    });
-  }
-
-  /* Full-block reveals (whole sections slide in as a unit) */
-  reg(
-    '.section,' +
-    '.arcade-section,.decision-section,.discussion-section,' +
-    '.container-strip,.condition-banner,.risk-band,.callout,' +
-    '.led-volume,.dual-use-block,.sfa-banner,.phase-nav,' +
-    '#why-not-section,#pacht-banner,#souhrn-callout',
-    false
-  );
-
-  /* Grid / flex children that stagger in relative to siblings */
-  reg('.phase-card,.kpi-item,.hero-stat,.tl-phase,.doc-card', true);
-}());
+(function(){
+  var I={
+    kotva:'<path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/>',
+    drobni:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>',
+    mesto:'<path d="M3 7h18l-2 13H5L3 7zM8 7V4h8v3M9 11l6 6M15 11l-6 6"/>',
+    energ:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+    film:'<rect x="3" y="6" width="14" height="12" rx="2"/><path d="M17 10l4-2v8l-4-2z"/>',
+    obyv:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'};
+  var S=[
+    ['kotva','Kotevní nájemci','Firmy, které tu mají centrálu a rostou.','Kancelář a halu vedle sebe pod jednou správou','Oba domečky, zateplená hala č. 5, nová hala č. 10'],
+    ['drobni','Drobní podnikatelé','Řemeslníci, autoservisy, e-shopy. V Praze mizí garáže a dvorky.','Jednotku 50–150 m² bez dlouhého závazku','Teď sklady u garáží, po pachtu campus a HUB'],
+    ['mesto','Služba městu','Sběrný dvůr tu funguje, přesun jinam by znamenal nové řízení.','Asi 3 546 m² pro sběrný dvůr a reuse centrum','Kanalizace, voda a samostatný příjezd'],
+    ['energ','Energetika a technologie','Platí za to, co v areálu už je a dnes nevydělává.','Silný přívod, nabíjení, střechy a komín pro techniku','Teď příprava nabíjení, po pachtu posílení sítí'],
+    ['film','Produkce a kreativní obory','Praze dlouhodobě chybí kapacity pro natáčení.','Industriální lokaci a později vysoké haly','Identita areálu a víceúčelová hala'],
+    ['obyv','Obyvatelé okolí','Nová zástavba mění areál z okraje na sousedství.','Drobné služby, sklady, zázemí a reuse','Čitelný vstup a otevřený areál']];
+  document.getElementById('seg').innerHTML=S.map(function(s){return '<div class="sg rv"><span class="ic"><svg viewBox="0 0 24 24">'+I[s[0]]+'</svg></span><h3>'+s[1]+'</h3><p>'+s[2]+'</p><dl><dt>Co si u nás kupuje</dt><dd>'+s[3]+'</dd><dt>Co pro to uděláme</dt><dd>'+s[4]+'</dd></dl></div>'}).join('');
+  reveal();
+})();
 </script>
 </body>
 </html>
