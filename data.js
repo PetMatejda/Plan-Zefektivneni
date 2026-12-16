@@ -21,7 +21,7 @@ window.AREAL = {
       tag:'Přízemí připravené pro kanceláře',
       cost:'1,2–1,6', done:'12/2027',
       points:[
-        'Opravy stěn, podhledy, elektro, sanita a nové dveře v přízemí',
+        'Opravy stěn, podlahy, podhledy, elektro, sanita a nové dveře v přízemí',
         'Rozvody vody v celém domě',
         'Oprava venkovních schodů',
         'Účel užívání se nemění'
