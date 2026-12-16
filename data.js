@@ -21,7 +21,7 @@ window.AREAL = {
       tag:'Přízemí připravené pro kanceláře',
       cost:'1,2–1,6', done:'12/2027',
       points:[
-        'Podhledy, elektro, sanita a nové dveře v přízemí',
+        'Opravy stěn, podhledy, elektro, sanita a nové dveře v přízemí',
         'Rozvody vody v celém domě',
         'Oprava venkovních schodů',
         'Účel užívání se nemění'
@@ -112,8 +112,7 @@ window.AREAL = {
       img:'img/vize_reuse.jpg', gallery:[['img/vize_reuse.jpg','Koncept reuse centra, 1 087 m² včetně haly 264 m²']] },
     { id:'vC', wave:4, phase:'o', code:'C', path:'vize/c', polys:['oC'], group:'Zázemí a vzhled', name:'Recepce u vjezdu', where:'u brány',
       tag:'Důstojný vstup, kde návštěva zjistí, kam jet',
-      points:['Navazuje na novou vrátnici z doby pachtu','Přidá napojení na kanalizaci a zázemí','Jednotné značení a mapa areálu u vjezdu'],
-      img:'img/vize_vjezd.jpg', gallery:[['img/vize_vjezd.jpg','Vjezd s recepcí a značením, ilustrační vizualizace']] },
+      points:['Navazuje na novou vrátnici z doby pachtu','Přidá napojení na kanalizaci a zázemí','Jednotné značení a mapa areálu u vjezdu'], },
     { id:'vE', wave:5, phase:'o', code:'E', path:'vize/e', polys:['oE'], group:'Campus a HUB', name:'Smart Campus', where:'pás podél ulice Za Zastávkou',
       tag:'Malé jednotky 50–150 m² se zázemím a zelení',
       points:['Kontejnerový koncept od garáží pokračuje podél ulice','Kreativní kampus se zázemím a veřejně přístupnou zelení','Fotovoltaika a energetické úložiště'],
